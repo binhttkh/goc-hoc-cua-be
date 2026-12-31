@@ -23,7 +23,7 @@ jobs:
           done
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
       - run: supabase link --project-ref "$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
       - name: Đẩy migrations
         run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
