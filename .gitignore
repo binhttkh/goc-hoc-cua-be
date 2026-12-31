@@ -10,3 +10,4 @@ playwright-report/
 supabase/.temp/
 .DS_Store
 shot/
+.wrangler/
