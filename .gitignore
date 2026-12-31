@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-e2e/
+dist-single/
+test-results/
+playwright-report/
+.env
+.env.local
+.env.*.local
+supabase/.temp/
+.DS_Store
+shot/

@@ -1,0 +1,29 @@
+# Cấu hình dự án Supabase cho Góc học của bé (dùng với Supabase CLI).
+# GitHub Actions (.github/workflows/supabase.yml) đẩy migrations và phần [auth] này lên dự án thật.
+project_id = "goc-hoc-cua-be"
+
+[api]
+enabled = true
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 15
+
+[auth]
+enabled = true
+# Đổi thành địa chỉ website thật sau khi có (ví dụ https://goc-hoc-cua-be.pages.dev).
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173", "http://localhost:4173", "https://goc-hoc-cua-be.pages.dev", "https://*.goc-hoc-cua-be.pages.dev"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+otp_expiry = 3600
+
+[auth.rate_limit]
+email_sent = 10

@@ -1,0 +1,48 @@
+.plan{display:grid;grid-template-columns:350px minmax(0,1fr);gap:28px;padding:18px 0 56px}
+@media(max-width:880px){.plan{grid-template-columns:minmax(0,1fr)}}
+.pf{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;align-self:start}
+.pf h3{font-size:22px}
+.er{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.er .s{flex:1 1 100%}.er input{flex:1 1 140px}.er .df{flex:1 1 120px}.er .x{flex:none}
+.mins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mins label,.fl{display:grid;gap:4px;font-weight:700;font-size:15px}
+.pl h2{font-size:clamp(26px,3.6vw,40px)}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.sr .b{height:18px;border-radius:9px}.sr em{font-style:normal;text-align:right}
+.rules{margin:14px 0 6px;padding:14px 18px;background:var(--soft);border-radius:16px}
+.rules ul{margin:6px 0 0;padding-left:20px}
+.day{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dt b{display:block;font:800 28px/1 "Baloo 2",sans-serif}.dt span{font-size:14px;color:var(--mut);font-weight:700}
+.day.exam .dt b{color:var(--coral)}
+.bar{display:flex;gap:3px;height:36px;border-radius:10px;overflow:hidden}
+.bar span{color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.tag{display:inline-block;background:var(--coral);color:#fff;border-radius:10px;padding:3px 12px;font-weight:800;font-size:15px;margin:0 6px 6px 0}
+.dd small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.aibox{background:var(--soft);border-radius:16px;padding:12px 14px;margin:12px 0}
+.aibox p{margin:0 0 8px;font-size:15px}
+@media(max-width:520px){.sr{grid-template-columns:100px minmax(0,1fr) 48px}.day{grid-template-columns:64px minmax(0,1fr)}.dt b{font-size:22px}}
+.par,.set{padding:18px 0 56px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.pc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.pc.wide{grid-column:1/-1}
+.pc h2{font-size:clamp(22px,3vw,32px)}.pc ol{padding-left:22px}.pc li{margin:6px 0}
+.pc textarea{width:100%;min-height:160px;font:16px/1.45 ui-monospace,Menlo,monospace;margin-top:8px}
+.pc .seg{margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end}
+.row>label{flex:1 1 150px}
+.yr{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:12px}
+.bkr{display:grid;gap:6px;padding:12px;border:2px solid var(--line);border-radius:14px}
+.bkr b{display:flex;gap:8px;align-items:center}.bkr b i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.bkr select,.bkr input,.fl select,.fl input{width:100%}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.pv{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.cus{list-style:none;padding:0;display:grid;gap:6px}
+.cus li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:6px 6px 6px 14px}
+details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.vl{display:grid;gap:6px;margin-top:10px}
+.vl label{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:12px;font-weight:700}
+.vl label input{width:22px;height:22px;min-height:0;flex:none}
+.vl label span{flex:1}.vl label em{font-style:normal;font-size:13px;color:var(--mut)}
+.cur{margin:12px 0 0;font-weight:700}
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--coral) 14%,transparent);font-size:15px}
