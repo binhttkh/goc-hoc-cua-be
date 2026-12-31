@@ -1,6 +1,6 @@
 # Cấu hình dự án Supabase cho Góc học của bé (dùng với Supabase CLI).
 # GitHub Actions (.github/workflows/supabase.yml) đẩy migrations và phần [auth] này lên dự án thật.
-project_id = "goc-hoc-cua-be"
+project_id = "vufhaykzzihjhlrjwldj"
 
 [api]
 enabled = true

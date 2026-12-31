@@ -48,7 +48,7 @@ docs/                thiết kế cơ sở dữ liệu cho giai đoạn sau (n�
    Chạy workflow **Cập nhật cơ sở dữ liệu Supabase** (tab Actions) để tạo bảng.
    Trong Supabase: Authentication → URL Configuration: *Site URL* = địa chỉ website; *Redirect URLs* thêm địa chỉ website và `http://localhost:5173`.
 2. **Cloudflare Pages:** Workers & Pages → Create → Pages → Connect to Git → chọn kho này.
-   Build command `npm run build`, output `dist`. Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `NODE_VERSION=22`.
+   Build command `npm run build`, output `dist`. Environment variable: `NODE_VERSION=22` (địa chỉ Supabase và khoá publishable đã nằm trong `.env.production`).
 3. Mỗi lần đẩy code lên `main`: GitHub chạy kiểm thử, Cloudflare tự build và cập nhật website.
 
 ## Quyền riêng tư
