@@ -1,0 +1,36 @@
+/* ===== Làm đẹp sau rà soát giao diện (sáng/tối, máy tính/điện thoại) ===== */
+/* chip tên bé: cùng kiểu với chip lớp, đọc rõ ở chế độ tối */
+.pchip{background:color-mix(in srgb,var(--bg) 55%,transparent);color:inherit}
+/* hộp gợi ý, sticker mới, thông báo xong nhiệm vụ: màu dịu ở cả hai chế độ (không còn màu ô liu ở chế độ tối) */
+.hintx{background:light-dark(#fff6d1,#27243a);border-left:5px solid #ffc21a}
+.dnew,.sk.on{background:light-dark(#fff3c4,#2c2942)}
+.dmis,.mfin{background:light-dark(#e9fbe7,#16301f);color:light-dark(#1d6b1a,#a6ebb0)}
+.tchips .fire{background:light-dark(#ffe3d6,#3a2218);color:light-dark(#b33a12,#ffb08a)}
+/* lưới thẻ ở Cài đặt và Phụ huynh: thẻ không bị kéo dài trống */
+.par,.set{align-items:start}
+.rsum{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.wkempty{display:grid;place-items:center;height:150px;margin-top:16px;border:2px dashed var(--line);border-radius:16px;color:var(--mut);font-weight:700;text-align:center;padding:0 16px}
+/* khoá phụ huynh: hai nút cùng cỡ */
+.gate .row button{min-height:52px;min-width:120px}
+.gate .gpb{max-width:380px}
+/* bé Diều: bong bóng nằm phía trên, không che nút; nội dung bài chừa chỗ ở cuối */
+#buddy{flex-direction:column;align-items:flex-end;gap:6px}
+#buddy .bub{border-radius:18px 18px 4px 18px;max-width:240px;font-size:15px}
+.learn{padding-bottom:150px}
+/* thanh điều hướng có biểu tượng */
+nav a{display:inline-flex;align-items:center;gap:8px}
+nav .ni{font-size:18px;line-height:1}
+/* thẻ "Xem cách làm" dạng thẻ: bước đầu cho thấy sẽ có mấy bước */
+.st .cl .todo{opacity:.35}
+@media(max-width:760px){
+ header .seg{display:none}
+ .hr{gap:8px}
+ nav a{flex-direction:column;gap:2px;padding:6px 2px;font-size:12px!important}
+ nav .ni{font-size:20px}
+ #buddy[data-m=""]{display:none}
+ #buddy .bub{max-width:72vw}
+ .learn{padding-bottom:40px}
+}
+/* hộp "Xem cách làm" trên điện thoại: nút VI/EN nằm ngang, gọn */
+.ov .mh .seg{flex-wrap:nowrap}
+@media(max-width:760px){.ov .mh .seg button{min-width:0;padding:6px 10px;font-size:14px}.ov .mh h3{font-size:16px}}

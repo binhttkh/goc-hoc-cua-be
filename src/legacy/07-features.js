@@ -140,7 +140,7 @@ const subName=s=>s==='rev'?L('Ôn câu sai','Mistake review'):SN(s);
 function reportH(){const W=weekData(),mx=Math.max(10,...W.days.map(d=>d.r.min)),acc=W.q?Math.round(W.ok/W.q*100):0;
  return `<div class="pc wide rep"><h2>📊 ${L('Báo cáo 7 ngày qua','Last 7 days')} · ${esc(curProf().name||L('Bé','Child'))}</h2>
  <div class="rsum"><div><b>${Math.round(W.min)}</b><small>${L('phút học','minutes')}</small></div><div><b>${W.act}/7</b><small>${L('ngày có học','active days')}</small></div><div><b>${W.les}</b><small>${L('bài đã làm','lessons')}</small></div><div><b>${acc}%</b><small>${L('câu đúng','correct')}</small></div><div><b>🔥 ${streak()}</b><small>${L('ngày liên tiếp','day streak')}</small></div></div>
- <div class="wk" aria-label="${L('Số phút học mỗi ngày','Minutes per day')}">${W.days.map(d=>`<div class="wb"><span class="wv">${Math.round(d.r.min)}</span><i style="height:${Math.max(2,Math.round(d.r.min/mx*100))}%"></i><small>${WDS(d.t)}</small></div>`).join('')}</div>
+ ${W.min<1?`<div class="wkempty">${L('Tuần này chưa có thời gian học. Biểu đồ số phút mỗi ngày sẽ hiện ở đây khi bé bắt đầu học.','No learning time this week yet. Daily minutes will appear here.')}</div>`:''}<div class="wk"${W.min<1?' hidden':''} aria-label="${L('Số phút học mỗi ngày','Minutes per day')}">${W.days.map(d=>`<div class="wb"><span class="wv">${Math.round(d.r.min)}</span><i style="height:${Math.max(2,Math.round(d.r.min/mx*100))}%"></i><small>${WDS(d.t)}</small></div>`).join('')}</div>
  ${Object.keys(W.sub).length?`<h3>${L('Theo môn','By subject')}</h3><div class="rsub">${Object.entries(W.sub).sort((a,b)=>b[1].q-a[1].q).map(([s,v])=>{const p=Math.round(v.ok/v.q*100);return `<div class="rs"><span>${esc(subName(s))}</span><i class="rbar"><i style="width:${p}%;background:${p>=80?'var(--teal)':p>=60?'#f59e0b':'var(--coral)'}"></i></i><b>${p}%</b><small>${v.q} ${L('câu','q')}</small></div>`}).join('')}</div>`:`<p class="mut">${L('Tuần này bé chưa làm bài nào.','No lessons this week yet.')}</p>`}
  ${W.weak.length?`<h3>${L('Cần ôn thêm','Needs more practice')}</h3><ul class="rweak">${W.weak.map(([k,n])=>`<li><b>${esc(L(k,SKEN[k]||k))}</b> · ${L(`sai ${n} câu`,`${n} wrong`)}<br><span class="sm">${esc(ADV[k]?L(...ADV[k]):L('Cho bé làm lại bài có kỹ năng này và xem "Xem cách làm".','Redo lessons with this skill and use "Show me how".'))}</span></li>`).join('')}</ul>`:''}
  <div class="row"><button class="help" id="rpcopy">${L('Sao chép báo cáo (gửi Zalo)','Copy report')}</button><span class="sm" id="rpmsg" aria-live="polite"></span></div><textarea id="rptxt" hidden readonly></textarea></div>`}
@@ -206,6 +206,7 @@ function trShow(i){const c=$('#trc'+i);if(!c)return;const ctx=c.getContext('2d')
 const inClaude=()=>!!window.claude||/claude\.ai|claudeusercontent|anthropic/.test(location.hostname);
 const CL=()=>{const C=window.GHCloud;return C&&!inClaude()&&C.enabled()?C:null};
 let acEmail=null,acBusy=false,acT=0;
+const devKey=()=>{let k=null;try{k=localStorage.getItem('goc-hoc-device');if(!k){k=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('goc-hoc-device',k)}}catch(e){k=k||'nostore'}return k};
 const acMsg=(t,bad)=>{const m=$('#acmsg');if(m){m.textContent=t;m.classList.toggle('bad',!!bad)}};
 const acTime=t=>new Date(t).toLocaleString(cfg.lang==='en'?'en-GB':'vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
 async function acConsent(C){if(!cfg.consentPending)return;try{await C.recordConsent();delete cfg.consentPending;save()}catch(e){}}
@@ -216,7 +217,7 @@ async function acInit(){const C=CL();if(!C)return;try{acEmail=await C.email()}ca
 function schedSync(){if(!acEmail)return;clearTimeout(acT);acT=setTimeout(()=>acSync(true),4000)}
 async function acSync(quiet){const C=CL();if(!C||!acEmail||acBusy)return;acBusy=true;if(!quiet)acMsg(L('Đang đồng bộ…','Syncing…'));
  try{const P=curProf();let kids=await C.listChildren();
-  if(!P.cid){const same=kids.find(k=>(k.nickname||'')===(P.name||'')&&!PROF.list.some(x=>x.cid===k.id));P.cid=same?same.id:await C.saveChild({nickname:P.name||'',grade:cfg.grade,kite:cfg.kc||0});saveProf();if(!same)kids=await C.listChildren()}
+  if(!P.cid){P.cid=await C.saveChild({key:devKey()+':'+P.id,nickname:P.name||'',grade:cfg.grade,kite:cfg.kc||0});saveProf();kids=await C.listChildren()}
   else await C.saveChild({id:P.cid,nickname:P.name||'',grade:cfg.grade,kite:cfg.kc||0});
   const r=await C.getState(P.cid);let changed=false;
   if(r&&r.data){const p=bkParse(JSON.stringify(r.data)),was=Object.keys(store.les).length;bkMerge(p.data);changed=true;

@@ -106,7 +106,7 @@ function spellSteps(d){
 function cardsSteps(d){
  const en=cfg.lang==='en'&&Array.isArray(d.items_en)&&d.items_en.length;
  const it=((en?d.items_en:d.items)||[]).map(String),tt=String(L(d.title,d.title_en||d.title)||'');
- const v=k=>`<div class="st"><div class="expr">${esc(tt)}</div><div class="cl">${it.slice(0,k).map((x,i)=>`<div class="${i===k-1?'new':''}"><b>${i+1}</b>${esc(x)}</div>`).join('')}</div></div>`;
+ const v=k=>`<div class="st"><div class="expr">${esc(tt)}</div><div class="cl">${it.slice(0,k).map((x,i)=>`<div class="${i===k-1?'new':''}"><b>${i+1}</b>${esc(x)}</div>`).join('')}${k?'':it.map((x,i)=>`<div class="todo"><b>${i+1}</b>${L('Bước','Step')} ${i+1}</div>`).join('')}</div></div>`;
  return [{say:tt,html:v(0)}].concat(it.map((x,i)=>({say:x,html:v(i+1)})))}
 function stepsOf(q){const d=q.demo||{},f={column:colSteps,colmul:colmulSteps,longdiv:longdivSteps,mul:mulSteps,div:divSteps,sort:sortSteps,spell:spellSteps,cards:cardsSteps,frac:fracSteps}[d.kind];
  const s=f?f(d):[];return s.length?s:[{say:L(q.explain,q.explain_en||q.explain)||L('Câu này chưa có phần minh họa. Con đọc lại đề thật chậm nhé.','There is no picture for this one yet. Read the question again slowly.'),html:`<div class="st"><div class="expr">${esc(qt(q))}</div></div>`}]}

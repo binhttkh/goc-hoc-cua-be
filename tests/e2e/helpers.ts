@@ -34,7 +34,13 @@ export async function mockSupabase(page: Page, db: MockDB, signedIn: boolean) {
     const one = accept.includes('vnd.pgrst.object');
     if (p === '/rest/v1/children') {
       if (m === 'GET') return json(200, db.children);
-      if (m === 'POST') { const row = { ...JSON.parse(req.postData() || '{}'), id: 'c' + (db.children.length + 1) + '-0000-0000-0000-000000000000', created_at: new Date().toISOString() }; db.children.push(row); return json(201, one ? { id: row.id } : [{ id: row.id }]); }
+      if (m === 'POST') {
+        const b = JSON.parse(req.postData() || '{}');
+        let row = b.device_key ? db.children.find(c => c.device_key === b.device_key) : undefined;
+        if (row) Object.assign(row, b);
+        else { row = { ...b, id: 'c' + (db.children.length + 1) + '-0000-0000-0000-000000000000', created_at: new Date().toISOString() }; db.children.push(row); }
+        return json(201, one ? { id: row.id } : [{ id: row.id }]);
+      }
       if (m === 'PATCH') { const id = eq('id'); const row = db.children.find(c => c.id === id); Object.assign(row || {}, JSON.parse(req.postData() || '{}')); return route.fulfill({ status: 204 }); }
       if (m === 'DELETE') { db.children = db.children.filter(c => c.id !== eq('id')); return route.fulfill({ status: 204 }); }
     }

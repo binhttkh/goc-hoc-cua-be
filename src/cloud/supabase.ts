@@ -19,7 +19,7 @@ export interface Cloud {
   signOut(): Promise<void>;
   recordConsent(): Promise<void>;
   listChildren(): Promise<ChildRow[]>;
-  saveChild(c: { id?: string; nickname: string; grade: number; kite: number }): Promise<string>;
+  saveChild(c: { id?: string; key?: string; nickname: string; grade: number; kite: number }): Promise<string>;
   deleteChild(id: string): Promise<void>;
   getState(childId: string): Promise<{ data: unknown; updated_at: string } | null>;
   putState(childId: string, data: unknown): Promise<void>;
@@ -86,7 +86,8 @@ export const cloud: Cloud = {
       check(await need().from('children').update(row).eq('id', c.id));
       return c.id;
     }
-    const d = check(await need().from('children').insert(row).select('id').single()) as { id: string };
+    // upsert theo (phụ huynh, mã máy-hồ sơ): hai tab cùng tạo một lúc vẫn chỉ ra một dòng
+    const d = check(await need().from('children').upsert({ ...row, device_key: (c.key || '').slice(0, 80) || null }, { onConflict: 'parent_id,device_key' }).select('id').single()) as { id: string };
     return d.id;
   },
   async deleteChild(id) {

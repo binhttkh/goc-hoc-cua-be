@@ -33,6 +33,10 @@ test('đã đăng nhập: tạo hồ sơ bé, đẩy tiến độ, nhận hồ s
   const mine = db.children.find(c => c.nickname !== 'Na')!;
   expect(mine.grade).toBe(3);
   expect(db.child_state[mine.id].data.app).toBe('goc-hoc-cua-be');
+  expect(mine.device_key).toMatch(/:p0$/);
+  await page.click('#acsync');
+  await expect(page.locator('#acmsg')).toContainText('Đã đồng bộ');
+  expect(db.children.length).toBe(2);
   await page.click('#pchip');
   await expect(page.locator('.ppk')).toHaveCount(2);
   await expect(page.locator('.ppk:has-text("Na")')).toBeVisible();
@@ -50,4 +54,19 @@ test('xoá tài khoản cần khoá phụ huynh và xác nhận', async ({ page 
   await page.click('[data-cf="y"]');
   await expect(page.locator('#acmsg')).toContainText('Đã xoá tài khoản');
   expect(db.deleted).toBe(true);
+});
+
+test('hai tab cùng đồng bộ lần đầu không tạo trùng hồ sơ', async ({ browser }) => {
+  const db = newDB();
+  const ctx = await browser.newContext();
+  const a = await ctx.newPage();
+  await mockSupabase(a, db, true);
+  await a.goto('/');
+  await pickGrade(a, 2);
+  const b = await ctx.newPage();
+  await mockSupabase(b, db, true);
+  await Promise.all([a.reload(), b.goto('/')]);
+  await a.waitForTimeout(2500);
+  expect(db.children.length).toBe(1);
+  await ctx.close();
 });
