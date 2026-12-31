@@ -34,3 +34,27 @@ nav .ni{font-size:18px;line-height:1}
 /* hộp "Xem cách làm" trên điện thoại: nút VI/EN nằm ngang, gọn */
 .ov .mh .seg{flex-wrap:nowrap}
 @media(max-width:760px){.ov .mh .seg button{min-width:0;padding:6px 10px;font-size:14px}.ov .mh h3{font-size:16px}}
+/* nút chính và nút viền cùng chiều cao khi đứng cạnh nhau */
+.big{border:2px solid transparent}
+.gate .row button{height:56px;min-height:0;padding:0 24px;line-height:1}
+/* thanh dưới cùng trên điện thoại: "Mục lục" không xuống dòng, số câu không bị che */
+.sbar .ghost{white-space:nowrap;padding:8px 12px;font-size:16px;flex:none}
+.sbar #sbp{flex:none;min-width:3.2em}
+.sbar .big{flex:1;white-space:nowrap}
+/* khoá phụ huynh: hai nút luôn nằm cạnh nhau, bằng nhau */
+.gate .row{flex-wrap:nowrap;gap:12px}.gate .row button{flex:1;width:auto}
+/* màn hình cảm ứng (điện thoại, máy tính bảng): nút chọn đáp án to hơn cho ngón tay bé */
+@media (pointer:coarse){
+ .opts button{min-height:56px;min-width:76px;font-size:20px}
+ .qb button{min-height:50px}
+}
+/* hộp "Xem cách làm" trên điện thoại: 3 nút một hàng, không xuống dòng */
+@media(max-width:760px){
+ .ctl .dots{flex-basis:100%}
+ .ctl button{white-space:nowrap;padding:10px 6px;font-size:15px;flex:1 1 0;min-width:0}
+ .ctl label{flex-basis:100%;justify-content:flex-end}
+}
+/* máy tính bảng dọc: cột mục lục gọn hơn để bài làm rộng hơn */
+@media(min-width:761px) and (max-width:1100px){
+ .learn{grid-template-columns:minmax(200px,240px) 1fr!important}
+}
