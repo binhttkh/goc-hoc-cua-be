@@ -1,0 +1,10 @@
+// Cấu hình Cloudflare (Workers với tệp tĩnh): website lấy từ thư mục dist sau khi `npm run build`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "goc-hoc-cua-be",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
