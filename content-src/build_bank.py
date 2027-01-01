@@ -24,7 +24,9 @@ def check(items, subj):
         c = it.get('calc')
         if c:
             v = eval(c, {'__builtins__': {}}, {'len': len, 'range': range})
-            if str(v) != it['a']: errs.append(f"{tag}: calc={v} ≠ đáp án {it['a']}")
+            try: ok = abs(float(v) - float(it['a'].replace(' ', '').replace(',', '.'))) < 1e-9
+            except ValueError: ok = False
+            if not ok: errs.append(f"{tag}: calc={v} ≠ đáp án {it['a']}")
     return errs
 
 def pack(it):
@@ -34,26 +36,28 @@ def pack(it):
     if it.get('skill'): d['k'] = it['skill']
     return d
 
-def main():
-    toan = runpy.run_path(os.path.join(HERE, 'bank3_toan.py'))['T']
-    tvm = runpy.run_path(os.path.join(HERE, 'bank3_tv.py'))
+def build(g):
+    f_toan, f_tv = (os.path.join(HERE, f'bank{g}_{x}.py') for x in ('toan', 'tv'))
+    if not os.path.exists(f_toan) and not os.path.exists(f_tv): return
+    toan = runpy.run_path(f_toan)['T'] if os.path.exists(f_toan) else []
+    tvm = runpy.run_path(f_tv) if os.path.exists(f_tv) else {'T': [], 'P': {}}
     tv, P = tvm['T'], tvm['P']
-    errs = check(toan, 'toan') + check(tv, 'tv')
-    for it in tv:
-        if it.get('read') and it.get('pid') not in P: errs.append(f"tv [{it['topic']}]: thiếu bài đọc")
+    errs = check(toan, f'lớp {g} toan') + check(tv, f'lớp {g} tv')
     from collections import Counter
+    for it in tv:
+        if it.get('read') and it.get('pid') not in P: errs.append(f"lớp {g} tv [{it['topic']}]: thiếu bài đọc")
     for pid, c in Counter(it['pid'] for it in tv if it.get('read')).items():
-        if c < 5: errs.append(f"tv bài đọc {pid}: chỉ có {c} câu, cần ít nhất 5")
+        if c < 5: errs.append(f"lớp {g} tv bài đọc {pid}: chỉ có {c} câu, cần ít nhất 5")
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     bank = {'toan': {}, 'tv': {}, 'passages': P}
     for subj, items in (('toan', toan), ('tv', tv)):
         for it in items: bank[subj].setdefault(it['topic'], []).append(pack(it))
-    js = ('/* Ngân hàng câu hỏi gốc lớp 3 – Góc học của bé tự soạn. Sinh tự động từ content-src/, đừng sửa tay. */\n'
-          'window.BANK=window.BANK||{};window.BANK[3]=' + json.dumps(bank, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    js = (f'/* Ngân hàng câu hỏi gốc lớp {g} – Góc học của bé tự soạn. Sinh tự động từ content-src/, đừng sửa tay. */\n'
+          f'window.BANK=window.BANK||{{}};window.BANK[{g}]=' + json.dumps(bank, ensure_ascii=False, separators=(',', ':')) + ';\n')
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, 'bank3.js'), 'w', encoding='utf-8') as f: f.write(js)
+    with open(os.path.join(OUT, f'bank{g}.js'), 'w', encoding='utf-8') as f: f.write(js)
     lv = lambda L: {k: sum(1 for x in L if x['lv'] == k) for k in (1, 2, 3)}
-    print(f"OK toan={len(toan)} {lv(toan)} chủ đề={len(bank['toan'])} | tv={len(tv)} {lv(tv)} bài đọc={len(P)} | {len(js)//1024} KB")
+    print(f"lớp {g}: toan={len(toan)} {lv(toan)} chủ đề={len(bank['toan'])} | tv={len(tv)} {lv(tv)} bài đọc={len(P)} | {len(js)//1024} KB")
 
-main()
+for g in (sys.argv[1:] or ['1', '2', '3', '4', '5']): build(int(g))

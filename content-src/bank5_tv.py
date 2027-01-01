@@ -1,0 +1,90 @@
+# Ngân hàng câu hỏi gốc Tiếng Việt lớp 5. Góc học của bé tự soạn (không chép sách).
+# tvN = chủ điểm thứ N trong mục lục lớp 5.
+P, T, CUR = {}, [], {}
+def passage(topic, title, text):
+    pid = topic + 'abcdefgh'[sum(1 for k in P if k.rstrip('abcdefgh') == topic)]
+    P[pid] = dict(title=title, text=text); CUR[topic] = pid
+def q(topic, lv, text, ans, opts, steps, read=False, skill=None):
+    T.append(dict(topic=topic, lv=lv, q=text, a=ans, opts=opts, steps=steps, read=read, skill=skill, pid=CUR.get(topic) if read else None))
+CG, DT, TN, LK = 'Câu ghép, kết từ', 'Đại từ', 'Từ đồng nghĩa, trái nghĩa, đa nghĩa', 'Liên kết câu'
+
+# ---------- tv1: Thế giới tuổi thơ
+passage('tv1','Góc sân tuổi thơ','Nhà ông bà nội tôi có một góc sân nhỏ lát gạch đỏ. Ở đó, mùa hè nào chị em tôi cũng bày trò chơi ô ăn quan, nhảy lò cò. Những viên sỏi trắng được chúng tôi nhặt từ bờ suối, cất kĩ trong chiếc hộp thiếc. Có những buổi trưa, cả bọn nằm dưới giàn mướp, nghe tiếng ve và kể cho nhau nghe những ước mơ. Giờ đây, mỗi khi về quê, tôi lại ra góc sân ấy. Viên gạch đã mòn, giàn mướp đã thay, nhưng tiếng cười tuổi thơ dường như vẫn còn vang vọng đâu đây.')
+q('tv1',1,'Góc sân nhà ông bà nội được lát bằng gì?','gạch đỏ',['gạch đỏ','đá xanh','xi măng','gỗ'],['Đọc câu đầu.'],True)
+q('tv1',1,'Chị em tác giả chơi những trò gì ở góc sân?','ô ăn quan, nhảy lò cò',['ô ăn quan, nhảy lò cò','đá bóng, cầu lông','chơi điện tử','thả diều'],['Đọc câu thứ hai.'],True)
+q('tv1',2,'Những viên sỏi được nhặt từ đâu?','bờ suối',['bờ suối','bãi biển','vườn rau','sân trường'],['Đọc câu thứ ba.'],True)
+q('tv1',3,'Câu "tiếng cười tuổi thơ dường như vẫn còn vang vọng đâu đây" thể hiện điều gì?','tác giả luôn nhớ thương những kỉ niệm tuổi thơ',['tác giả luôn nhớ thương những kỉ niệm tuổi thơ','góc sân luôn có người cười','tác giả nghe thấy tiếng lạ','tác giả không thích về quê'],['Cảnh vật đã đổi nhưng kỉ niệm vẫn còn trong lòng tác giả.'],True)
+q('tv1',3,'Chi tiết nào cho thấy thời gian đã trôi qua?','viên gạch đã mòn, giàn mướp đã thay',['viên gạch đã mòn, giàn mướp đã thay','chị em chơi ô ăn quan','nằm nghe tiếng ve','cất sỏi trong hộp thiếc'],['Gạch mòn, giàn mướp thay: dấu hiệu thời gian trôi qua.'],True)
+q('tv1',2,'Từ "tôi" trong bài là loại từ gì?','đại từ xưng hô',['đại từ xưng hô','danh từ','động từ','tính từ'],['"tôi" dùng để tự xưng: đại từ xưng hô.'],skill=DT)
+q('tv1',3,'Câu nào là câu ghép?','Viên gạch đã mòn, giàn mướp đã thay.',['Viên gạch đã mòn, giàn mướp đã thay.','Chị em tôi chơi ô ăn quan.','Những viên sỏi trắng được cất kĩ.','Mỗi khi về quê, tôi ra góc sân.'],['Câu ghép có từ hai cụm chủ – vị trở lên: "Viên gạch / đã mòn", "giàn mướp / đã thay".'],skill=CG)
+q('tv1',2,'Từ nào đồng nghĩa với "kỉ niệm"?','hồi ức',['hồi ức','tương lai','hiện tại','quên lãng'],['"hồi ức" là những điều nhớ lại từ quá khứ.'],skill=TN)
+# ---------- tv2: Thiên nhiên kì thú
+passage('tv2','Rừng tràm mùa nước nổi','Mùa nước nổi, rừng tràm như khoác lên mình chiếc áo mới. Nước dâng lên ngập gốc cây, phản chiếu những tán lá xanh mướt. Xuồng ba lá len lỏi giữa những thân tràm thẳng tắp. Hương tràm thơm ngan ngát, xen lẫn mùi hoa súng. Thỉnh thoảng, một đàn cò trắng vỗ cánh bay lên, làm rung rinh cả mặt nước. Người dân nơi đây quý rừng như quý mái nhà của mình, bởi rừng cho họ cá tôm, mật ong và bóng mát.')
+q('tv2',1,'Bài văn tả cảnh rừng tràm vào mùa nào?','mùa nước nổi',['mùa nước nổi','mùa khô','mùa đông','mùa xuân'],['Đọc câu đầu.'],True)
+q('tv2',2,'Người ta đi lại trong rừng tràm bằng phương tiện gì?','xuồng ba lá',['xuồng ba lá','xe đạp','ô tô','đi bộ'],['Đọc câu thứ ba.'],True)
+q('tv2',2,'Hương thơm nào xen lẫn với hương tràm?','mùi hoa súng',['mùi hoa súng','mùi hoa sen','mùi lúa chín','mùi hoa bưởi'],['Đọc câu thứ tư.'],True)
+q('tv2',3,'Vì sao người dân quý rừng như quý mái nhà?','vì rừng cho họ cá tôm, mật ong và bóng mát',['vì rừng cho họ cá tôm, mật ong và bóng mát','vì rừng có nhiều nhà','vì rừng rất xa','vì rừng đẹp nhất nước'],['Đọc câu cuối.'],True)
+q('tv2',3,'Câu "rừng tràm như khoác lên mình chiếc áo mới" sử dụng biện pháp gì?','so sánh kết hợp nhân hoá',['so sánh kết hợp nhân hoá','điệp từ','liệt kê','đảo ngữ'],['Có từ "như" (so sánh) và rừng "khoác áo" như người (nhân hoá).'],True)
+q('tv2',3,'Kết từ "bởi" trong câu cuối bài biểu thị quan hệ gì?','nguyên nhân – kết quả',['nguyên nhân – kết quả','tương phản','tăng tiến','lựa chọn'],['"bởi" nêu nguyên nhân vì sao người dân quý rừng.'],skill=CG)
+q('tv2',2,'Từ "chân" trong "chân núi" được dùng với nghĩa gì?','nghĩa chuyển',['nghĩa chuyển','nghĩa gốc'],['Nghĩa gốc của "chân" là bộ phận cơ thể; "chân núi" là phần dưới cùng của núi: nghĩa chuyển.'],skill=TN)
+q('tv2',2,'Từ nào trái nghĩa với "thẳng tắp"?','cong queo',['cong queo','ngay ngắn','thẳng tắp','thẳng đứng'],['"thẳng tắp" trái nghĩa với "cong queo".'],skill=TN)
+# ---------- tv3: Trên con đường học tập
+passage('tv3','Cậu bé bán vé số','Hằng ngày, sau giờ học, Tín đi bán vé số để phụ giúp mẹ. Tín luôn mang theo quyển sách, tranh thủ đọc lúc chờ khách. Có lần, một ông khách đánh rơi ví, Tín chạy theo trả lại. Ông cảm động, tặng em một bộ sách. Cuối năm, Tín đạt danh hiệu học sinh xuất sắc. Cô giáo nói với cả lớp: "Hoàn cảnh khó khăn không ngăn được người có ý chí."')
+q('tv3',1,'Tín đi bán vé số vào lúc nào?','sau giờ học',['sau giờ học','trong giờ học','buổi sáng sớm','nửa đêm'],['Đọc câu đầu.'],True)
+q('tv3',2,'Tín tranh thủ đọc sách khi nào?','lúc chờ khách',['lúc chờ khách','lúc ăn cơm','lúc ngủ','lúc đi đường'],['Đọc câu thứ hai.'],True)
+q('tv3',2,'Khi ông khách đánh rơi ví, Tín đã làm gì?','chạy theo trả lại',['chạy theo trả lại','giữ lại','không để ý','mang về nhà'],['Đọc câu thứ ba.'],True)
+q('tv3',3,'Qua câu chuyện, em thấy Tín là người thế nào?','hiếu thảo, chăm học, thật thà',['hiếu thảo, chăm học, thật thà','lười biếng','tham lam','nhút nhát'],['Phụ mẹ: hiếu thảo. Tranh thủ đọc sách: chăm học. Trả ví: thật thà.'],True)
+q('tv3',3,'Câu nói của cô giáo có ý nghĩa gì?','có ý chí thì vượt qua được khó khăn',['có ý chí thì vượt qua được khó khăn','nên đi bán vé số','học sinh nghèo không học được','chỉ cần may mắn'],['"Hoàn cảnh khó khăn không ngăn được người có ý chí."'],True)
+q('tv3',3,'Câu "Tuy nhà nghèo nhưng Tín vẫn học rất giỏi." dùng cặp kết từ biểu thị quan hệ gì?','tương phản',['tương phản','nguyên nhân – kết quả','điều kiện – kết quả','tăng tiến'],['"Tuy … nhưng …" biểu thị quan hệ tương phản.'],skill=CG)
+q('tv3',2,'Từ nào đồng nghĩa với "chăm chỉ"?','cần cù',['cần cù','lười nhác','uể oải','chểnh mảng'],['"cần cù" đồng nghĩa với "chăm chỉ".'],skill=TN)
+q('tv3',2,'Trong câu "Ông cảm động, tặng em một bộ sách.", từ "em" dùng để chỉ ai?','Tín',['Tín','ông khách','cô giáo','mẹ Tín'],['"em" thay cho Tín, người được tặng sách.'],skill=DT)
+# ---------- tv4: Nghệ thuật muôn màu
+passage('tv4','Nghệ nhân làm tò he','Ở đầu chợ quê có ông Tư, người nặn tò he đã hơn bốn mươi năm. Chỉ với nắm bột gạo nhuộm màu và đôi bàn tay khéo léo, ông nặn nên chú gà trống, con rồng, nàng tiên cá sống động như thật. Lũ trẻ vây quanh, mắt tròn xoe thán phục. Ông bảo: "Bột gạo là hạt ngọc của đồng quê, nặn tò he là giữ lại một nét đẹp của ông cha." Ông còn mở lớp dạy miễn phí cho các em nhỏ trong làng.')
+q('tv4',1,'Ông Tư làm nghề gì?','nặn tò he',['nặn tò he','làm gốm','vẽ tranh','dệt vải'],['Đọc câu đầu.'],True)
+q('tv4',1,'Ông Tư nặn tò he từ nguyên liệu gì?','bột gạo nhuộm màu',['bột gạo nhuộm màu','đất sét','nhựa','giấy'],['Đọc câu thứ hai.'],True)
+q('tv4',2,'Chi tiết "mắt tròn xoe thán phục" cho thấy lũ trẻ thế nào?','rất ngạc nhiên và khâm phục',['rất ngạc nhiên và khâm phục','buồn chán','sợ hãi','giận dữ'],['Mắt tròn xoe, thán phục: ngạc nhiên và khâm phục tài ông.'],True)
+q('tv4',3,'Theo ông Tư, nặn tò he có ý nghĩa gì?','giữ gìn một nét đẹp truyền thống của ông cha',['giữ gìn một nét đẹp truyền thống của ông cha','để kiếm nhiều tiền','để trẻ con ăn','để đi thi'],['Đọc lời ông Tư.'],True)
+q('tv4',3,'Việc ông mở lớp dạy miễn phí cho thấy mong muốn gì?','truyền nghề cho thế hệ sau để nghề không mai một',['truyền nghề cho thế hệ sau để nghề không mai một','muốn nổi tiếng','muốn bán tò he','muốn nghỉ ngơi'],['Dạy các em nhỏ là truyền nghề, giữ nghề.'],True)
+q('tv4',2,'Từ "khéo léo" là từ loại gì?','tính từ',['tính từ','danh từ','động từ','đại từ'],['"khéo léo" chỉ tính chất của đôi bàn tay.'],skill='Từ loại')
+q('tv4',3,'Hai câu "Ông Tư nặn tò he rất giỏi. Ông được cả làng quý mến." liên kết với nhau bằng cách nào?','thay thế từ ngữ ("Ông" thay cho "Ông Tư")',['thay thế từ ngữ ("Ông" thay cho "Ông Tư")','dùng từ nối "nhưng"','lặp lại toàn bộ câu','không liên kết'],['Từ "Ông" ở câu sau thay cho "Ông Tư" ở câu trước: phép thế.'],skill=LK)
+q('tv4',2,'Từ nào đồng nghĩa với "nghệ nhân"?','người thợ tài hoa',['người thợ tài hoa','người mua hàng','học sinh','khán giả'],['Nghệ nhân là người có tài, tay nghề cao trong một nghề thủ công.'],skill=TN)
+# ---------- tv5: Vẻ đẹp cuộc sống
+passage('tv5','Người lao công lúc bình minh','Khi thành phố còn say ngủ, cô Hạnh đã cầm chổi ra đường. Tiếng chổi tre xào xạc trong sương sớm. Cô quét từng chiếc lá rụng, nhặt từng vỏ hộp ai đó vứt bừa. Mặt trời lên, con phố đã sạch tinh tươm. Một cậu bé đi học ngang qua, lễ phép chào: "Cháu chào cô ạ! Cháu cảm ơn cô." Cô mỉm cười. Với cô, lời cảm ơn ấy là phần thưởng quý giá nhất.')
+q('tv5',1,'Cô Hạnh bắt đầu công việc vào lúc nào?','khi thành phố còn say ngủ',['khi thành phố còn say ngủ','buổi trưa','buổi chiều','khi mọi người đi làm'],['Đọc câu đầu.'],True)
+q('tv5',2,'Âm thanh nào vang lên trong sương sớm?','tiếng chổi tre xào xạc',['tiếng chổi tre xào xạc','tiếng còi xe','tiếng chim hót','tiếng mưa'],['Đọc câu thứ hai.'],True)
+q('tv5',2,'Khi mặt trời lên, con phố thế nào?','sạch tinh tươm',['sạch tinh tươm','đầy rác','đông người','ngập nước'],['Đọc câu thứ tư.'],True)
+q('tv5',3,'Vì sao lời cảm ơn của cậu bé là phần thưởng quý giá nhất với cô?','vì đó là sự trân trọng công việc thầm lặng của cô',['vì đó là sự trân trọng công việc thầm lặng của cô','vì cô được tăng lương','vì cậu bé tặng quà','vì cô sắp nghỉ hưu'],['Công việc của cô thầm lặng, lời cảm ơn cho thấy có người trân trọng.'],True)
+q('tv5',3,'Em học được điều gì từ cậu bé trong bài?','biết trân trọng, cảm ơn người lao động',['biết trân trọng, cảm ơn người lao động','nên đi học muộn','không cần chào hỏi','nên vứt rác bừa'],['Cậu bé lễ phép chào và cảm ơn cô lao công.'],True)
+q('tv5',2,'Từ "xào xạc" thuộc loại từ gì?','từ tượng thanh',['từ tượng thanh','từ tượng hình','danh từ','đại từ'],['"xào xạc" mô phỏng âm thanh: từ tượng thanh.'],skill='Từ loại')
+q('tv5',3,'Câu nào là câu ghép có quan hệ thời gian nối tiếp?','Mặt trời lên, con phố đã sạch tinh tươm.',['Mặt trời lên, con phố đã sạch tinh tươm.','Cô Hạnh quét rác.','Tiếng chổi tre xào xạc.','Cô mỉm cười.'],['Hai vế: "Mặt trời / lên" và "con phố / đã sạch": hai sự việc nối tiếp.'],skill=CG)
+q('tv5',2,'Từ nào trái nghĩa với "sạch sẽ"?','bẩn thỉu',['bẩn thỉu','gọn gàng','tinh tươm','ngăn nắp'],['"sạch sẽ" trái nghĩa với "bẩn thỉu".'],skill=TN)
+# ---------- tv6: Hương sắc trăm miền
+passage('tv6','Phiên chợ vùng cao','Sáng chủ nhật, phiên chợ vùng cao họp từ tinh mơ. Từ các bản xa, người Mông, người Dao gùi hàng xuống núi. Váy áo thổ cẩm rực rỡ như những vườn hoa di động. Trong chợ bày bán đủ thứ: ngô, mật ong, rau rừng, khèn trúc. Tiếng khèn réo rắt hòa cùng tiếng cười nói. Chợ không chỉ để mua bán mà còn là nơi gặp gỡ, giao lưu của bà con các dân tộc.')
+q('tv6',1,'Phiên chợ vùng cao họp vào lúc nào?','sáng chủ nhật',['sáng chủ nhật','chiều thứ Bảy','tối thứ Sáu','sáng thứ Hai'],['Đọc câu đầu.'],True)
+q('tv6',1,'Những dân tộc nào được nhắc đến trong bài?','Mông, Dao',['Mông, Dao','Kinh, Hoa','Chăm, Khơ-me','Tày, Nùng'],['Đọc câu thứ hai.'],True)
+q('tv6',2,'Váy áo thổ cẩm được so sánh với gì?','những vườn hoa di động',['những vườn hoa di động','cầu vồng','ánh trăng','dòng sông'],['Đọc câu thứ ba.'],True)
+q('tv6',2,'Trong chợ có bán những gì?','ngô, mật ong, rau rừng, khèn trúc',['ngô, mật ong, rau rừng, khèn trúc','tivi, tủ lạnh','ô tô, xe máy','quần áo may sẵn'],['Đọc câu thứ tư.'],True)
+q('tv6',3,'Theo bài, phiên chợ còn có ý nghĩa gì ngoài mua bán?','là nơi gặp gỡ, giao lưu của bà con các dân tộc',['là nơi gặp gỡ, giao lưu của bà con các dân tộc','là nơi học tập','là nơi khám bệnh','là nơi thi đấu thể thao'],['Đọc câu cuối.'],True)
+q('tv6',3,'Cặp kết từ "không chỉ … mà còn …" trong câu cuối biểu thị quan hệ gì?','tăng tiến',['tăng tiến','tương phản','nguyên nhân – kết quả','lựa chọn'],['"không chỉ … mà còn …" biểu thị quan hệ tăng tiến.'],skill=CG)
+q('tv6',2,'Tên riêng nào viết đúng?','Tây Nguyên',['Tây Nguyên','tây nguyên','Tây nguyên','tây Nguyên'],['Tên địa lí viết hoa chữ cái đầu mỗi tiếng.'],skill='Viết hoa tên riêng')
+q('tv6',2,'Từ "réo rắt" gợi tả âm thanh thế nào?','cao, trong và ngân vang liên tiếp',['cao, trong và ngân vang liên tiếp','trầm và đục','nhỏ và yếu','ồn ào, khó nghe'],['"réo rắt" tả âm thanh cao, trong, ngân vang.'],skill=TN)
+# ---------- tv7: Tiếp bước cha ông
+passage('tv7','Người thầy thuốc làng','Cụ Lương là thầy thuốc nổi tiếng nhất vùng. Cụ không phân biệt giàu nghèo, ai ốm cũng đến chữa. Nhiều đêm mưa gió, cụ vẫn lặn lội đi bộ mấy cây số để bốc thuốc cho người bệnh. Nhà nghèo không có tiền, cụ cho thuốc không lấy tiền. Cụ thường dặn con cháu: "Làm thầy thuốc trước hết phải có lòng thương người." Ngày nay, dân làng vẫn kể cho nhau nghe về tấm lòng của cụ.')
+q('tv7',1,'Cụ Lương làm nghề gì?','thầy thuốc',['thầy thuốc','thầy giáo','thợ rèn','nông dân'],['Đọc câu đầu.'],True)
+q('tv7',2,'Chi tiết nào cho thấy cụ không quản vất vả?','đêm mưa gió vẫn lặn lội đi bộ bốc thuốc cho người bệnh',['đêm mưa gió vẫn lặn lội đi bộ bốc thuốc cho người bệnh','cụ nổi tiếng nhất vùng','cụ dặn con cháu','dân làng kể về cụ'],['Đọc câu thứ ba.'],True)
+q('tv7',2,'Với nhà nghèo không có tiền, cụ làm gì?','cho thuốc không lấy tiền',['cho thuốc không lấy tiền','không chữa','bắt trả sau','đuổi về'],['Đọc câu thứ tư.'],True)
+q('tv7',3,'Lời dặn của cụ cho thấy cụ quan niệm thế nào về nghề y?','người thầy thuốc phải có lòng nhân ái',['người thầy thuốc phải có lòng nhân ái','làm thầy thuốc để giàu có','chỉ cần giỏi chuyên môn','không cần thương người'],['"…trước hết phải có lòng thương người."'],True)
+q('tv7',3,'Câu cuối bài cho thấy điều gì?','tấm gương của cụ được mọi người ghi nhớ, noi theo',['tấm gương của cụ được mọi người ghi nhớ, noi theo','dân làng quên cụ','cụ vẫn đang chữa bệnh','làng không có thầy thuốc'],['Dân làng vẫn kể về tấm lòng của cụ.'],True)
+q('tv7',2,'Thành ngữ nào ca ngợi lòng nhân hậu?','Thương người như thể thương thân',['Thương người như thể thương thân','Nước chảy đá mòn','Ăn cháo đá bát','Đứng núi này trông núi nọ'],['"Thương người như thể thương thân" khuyên yêu thương người khác.'],skill=TN)
+q('tv7',3,'Hai câu "Cụ Lương là thầy thuốc giỏi. Cụ còn là người rất nhân hậu." liên kết bằng cách nào?','lặp từ ngữ ("Cụ")',['lặp từ ngữ ("Cụ")','dùng kết từ "nhưng"','dùng từ trái nghĩa','không liên kết'],['Từ "Cụ" được lặp lại ở câu sau: phép lặp.'],skill=LK)
+q('tv7',3,'Câu "Nếu mọi người đều biết thương nhau thì cuộc sống sẽ tốt đẹp hơn." có quan hệ gì giữa hai vế?','điều kiện – kết quả',['điều kiện – kết quả','tương phản','tăng tiến','nguyên nhân – kết quả'],['"Nếu … thì …" biểu thị quan hệ điều kiện (giả thiết) – kết quả.'],skill=CG)
+# ---------- tv8: Thế giới của chúng ta
+passage('tv8','Một giờ tắt đèn','Tối thứ Bảy cuối tháng Ba, cả khu phố nhà Vy cùng tắt đèn trong một giờ để hưởng ứng Giờ Trái Đất. Bố mẹ và Vy ra sân, ngồi dưới ánh nến. Bầu trời bỗng hiện ra nhiều sao hơn mọi ngày. Bố giải thích: "Tiết kiệm điện là giảm khói bụi từ nhà máy, giúp bầu không khí trong lành hơn." Vy nghĩ: một giờ thì ngắn, nhưng nếu ngày nào mình cũng tắt đèn khi không dùng, Trái Đất sẽ khỏe hơn biết bao.')
+q('tv8',1,'Khu phố nhà Vy tắt đèn trong bao lâu?','một giờ',['một giờ','một ngày','một tuần','ba mươi phút'],['Đọc câu đầu.'],True)
+q('tv8',1,'Việc tắt đèn nhằm hưởng ứng sự kiện gì?','Giờ Trái Đất',['Giờ Trái Đất','Tết Trung thu','Ngày Nhà giáo','Ngày Quốc tế Thiếu nhi'],['Đọc câu đầu.'],True)
+q('tv8',2,'Khi tắt đèn, Vy thấy bầu trời thế nào?','có nhiều sao hơn mọi ngày',['có nhiều sao hơn mọi ngày','tối đen không có gì','có mưa','có cầu vồng'],['Đọc câu thứ ba.'],True)
+q('tv8',2,'Theo bố, tiết kiệm điện giúp ích gì?','giảm khói bụi, không khí trong lành hơn',['giảm khói bụi, không khí trong lành hơn','làm nhà tối hơn','tốn nhiều tiền hơn','giúp ngủ ngon'],['Đọc lời bố.'],True)
+q('tv8',3,'Suy nghĩ của Vy ở cuối bài cho thấy điều gì?','Vy hiểu cần tiết kiệm điện thường xuyên, không chỉ một giờ',['Vy hiểu cần tiết kiệm điện thường xuyên, không chỉ một giờ','Vy muốn tắt đèn mãi mãi','Vy không thích Giờ Trái Đất','Vy sợ bóng tối'],['Vy muốn ngày nào cũng tắt đèn khi không dùng.'],True)
+q('tv8',3,'Cặp kết từ trong câu "Vì mọi người tắt đèn nên bầu trời có nhiều sao hơn." biểu thị quan hệ gì?','nguyên nhân – kết quả',['nguyên nhân – kết quả','tương phản','tăng tiến','điều kiện – kết quả'],['"Vì … nên …" biểu thị quan hệ nguyên nhân – kết quả.'],skill=CG)
+q('tv8',2,'Từ nào đồng nghĩa với "bảo vệ"?','giữ gìn',['giữ gìn','phá hoại','tàn phá','hủy hoại'],['"bảo vệ" đồng nghĩa với "giữ gìn".'],skill=TN)
+q('tv8',2,'Trong câu "Vy nghĩ: mình sẽ tiết kiệm điện.", từ "mình" là:','đại từ',['đại từ','danh từ','động từ','tính từ'],['"mình" dùng để tự xưng: đại từ.'],skill=DT)

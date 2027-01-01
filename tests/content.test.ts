@@ -43,15 +43,16 @@ describe.each([1, 2, 3, 4, 5])('lớp %i', g => {
   }, 120_000);
 });
 
-describe('ngân hàng câu hỏi gốc lớp 3', () => {
+const BANK_GRADES = [1, 2, 3, 4, 5].filter(g => require('node:fs').existsSync(require('node:path').resolve(__dirname, `../public/content/bank${g}.js`)));
+describe.each(BANK_GRADES)('ngân hàng câu hỏi gốc lớp %i', g => {
   it('mỗi chủ đề gắn được vào bài trong mục lục và mọi câu hợp lệ', async () => {
     const t = A.t;
-    t.cfg.grade = 3;
-    await t.loadGrade(3);
-    const ids = Object.keys(t.BKL);
-    expect(ids.length).toBeGreaterThan(60);
+    t.cfg.grade = g;
+    await t.loadGrade(g);
+    const ids = Object.keys(t.BKL).filter(id => id.startsWith(`bk${g}_`));
+    expect(ids.length).toBeGreaterThan(15);
     const used = new Set<string>();
-    for (const s of ['toan', 'tv']) for (const it of t.itemsOf(s)) for (const g of it.gens || []) if (t.BKL[g]) used.add(g);
+    for (const s of ['toan', 'tv']) for (const it of t.itemsOf(s)) for (const x of it.gens || []) if (t.BKL[x]) used.add(x);
     expect(ids.filter(id => !used.has(id))).toEqual([]);
     const problems: string[] = [];
     for (const id of ids) for (let r = 0; r < 30; r++) {
@@ -67,9 +68,10 @@ describe('ngân hàng câu hỏi gốc lớp 3', () => {
 
   it('đề thi thử ghép đủ câu, xếp từ mức 1 đến mức 3, Tiếng Việt mở đầu bằng bài đọc', async () => {
     const t = A.t;
-    t.cfg.grade = 3;
-    for (const [s, n] of [['toan', 12], ['tv', 10]] as const) {
-      const gens = [...new Set(t.itemsOf(s).filter((x: any) => x.gens).flatMap((x: any) => x.gens))] as string[];
+    t.cfg.grade = g;
+    await t.loadGrade(g);
+    for (const [s, n] of [['toan', g <= 2 ? 10 : 12], ['tv', 10]] as const) {
+      const gens = [...new Set(t.itemsOf(s).filter((x: any) => x.gens && !/nâng cao/i.test(x.group || '')).flatMap((x: any) => x.gens))] as string[];
       for (let r = 0; r < 20; r++) {
         const qs = t.levelExam(s, gens, n);
         expect(qs.length).toBe(n);

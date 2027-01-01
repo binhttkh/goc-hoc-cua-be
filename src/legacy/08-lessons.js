@@ -26,7 +26,7 @@ function genQs(list,n=6){const out=[],seen=new Set();let k=0,tries=0;const l=lis
  while(out.length<n&&tries<60){tries++;const q=GEN[l[k++%l.length]]();if(!seen.has(q.q)){seen.add(q.q);out.push(q)}}return out.sort((a,b)=>(a.passage?a.passage.title:'').localeCompare(b.passage?b.passage.title:''))}
 
 /* ngân hàng câu hỏi gốc theo mức độ (public/content/bank<lớp>.js, sinh từ content-src/) */
-const BANKS=[3],BKG={},BKL={};
+const BANKS=[1,2,3,4,5],BKG={},BKL={};
 function loadBank(g){if(!BANKS.includes(g))return Promise.resolve();if(BKG[g])return Promise.resolve();
  return new Promise(res=>{const done=()=>{regBank(g);res()};if((window.BANK||{})[g])return done();
   const s=document.createElement('script');s.src=`${import.meta.env.BASE_URL}${__CONTENT__}bank${g}.js`;s.onload=done;s.onerror=()=>res();document.head.appendChild(s)})}
@@ -47,8 +47,11 @@ function regBank(g){const B=(window.BANK||{})[g];if(!B||BKG[g])return;BKG[g]={};
     BKL[id]=L2.map(x=>({x,subj,topic,g}));GEN[id]=()=>{const e=pick(BKL[id]);return bankQ(e.x,e.subj,e.topic,e.g)};
     BKG[g][subj][topic+suf]=id})})})}
 /* bộ đề ngân hàng đi kèm các bộ tạo đề của một bài: Toán theo tên bộ tạo đề; Tiếng Việt: tvN lấy luyện từ và câu, tvdhN lấy bài đọc chủ điểm N */
-function bankGens(s,gens){const B=(BKG[cfg.grade]||{})[s];if(!B||!gens)return [];
- const out=[];gens.forEach(x=>{let id=B[x];const m=/^tvdh(\d+)$/.exec(x);if(m)id=B['tv'+m[1]+'r'];if(id&&!out.includes(id))out.push(id)});return out}
+/* lớp 1, 2, 4, 5: bài Tiếng Việt có mã riêng g<lớp>_tv_<chủ điểm>_<bài>; câu luyện từ và câu gắn vào mọi bài của chủ điểm, bài đọc gắn vào bài cuối chủ điểm và bài "Luyện đọc hiểu" */
+function bankGens(s,gens,ctx){const B=(BKG[cfg.grade]||{})[s];if(!B||!gens)return [];
+ const out=[],add=id=>{if(id&&!out.includes(id))out.push(id)};
+ gens.forEach(x=>{add(B[x]);let m=/^tvdh(\d+)$/.exec(x);if(m)add(B['tv'+m[1]+'r']);
+  m=/^g\d_tv_(\d+)_\d+$/.exec(x);if(m){const t='tv'+(+m[1]+1);add(B[t]);if(ctx&&ctx.read)add(B[t+'r'])}});return out}
 /* đề thi ghép theo tỉ lệ mức 1 ≈ 50%, mức 2 ≈ 30%, mức 3 ≈ 20%, xếp từ dễ đến khó */
 function levelExam(s,gens,n){
  const bk=[...new Set(gens.filter(x=>BKL[x]))],plain=gens.filter(x=>!BKL[x]),pool=bk.flatMap(id=>BKL[id]);
@@ -80,7 +83,7 @@ const BASE=[
 
 /* danh sách bài của một môn */
 function itemsOf(s){const out=[],k=tocKey(s),toc=tocOf(s);
- if(toc)toc.forEach((g,gi)=>g.items.forEach((it,ii)=>{let gens=gensFor(it.gen,toc,gi);if(s==='am'&&gens)gens=gens.concat(['amMix']);if(gens){const bg=bankGens(s,gens);if(bg.length)gens=gens.concat(bg)}out.push({key:`${k}#${gi}-${ii}`,kind:'toc',title:it.n?`Bài ${it.n}: ${it.t}`:it.t,n:it.n||0,tt:it.t,group:g.g,gi,gens})}));
+ if(toc)toc.forEach((g,gi)=>g.items.forEach((it,ii)=>{let gens=gensFor(it.gen,toc,gi);if(s==='am'&&gens)gens=gens.concat(['amMix']);if(gens){const bg=bankGens(s,gens,{read:ii===g.items.length-1||/đọc hiểu/i.test(it.t||'')});if(bg.length)gens=gens.concat(bg)}out.push({key:`${k}#${gi}-${ii}`,kind:'toc',title:it.n?`Bài ${it.n}: ${it.t}`:it.t,n:it.n||0,tt:it.t,group:g.g,gi,gens})}));
  if(s==='am')EAR.forEach(([g,t],i)=>out.push({key:`${k}#ear-${i}`,kind:'toc',title:t,tt:t,n:0,group:L('Luyện tai cùng đàn','Ear training'),gi:99,gens:[g]}));
  if(s==='ta')[['taSay','Đọc to từ vựng','Say the words'],['taSaySent','Đọc to câu ngắn','Say short sentences']].forEach(([g,t,te],i)=>out.push({key:`${k}#say-${i}`,kind:'toc',title:t,tt:t,title_en:te,n:0,group:L('Luyện phát âm','Pronunciation'),gi:98,gens:[g]}));
  {const T=(TRS[cfg.grade]||{})[s];if(T)T.forEach((grp,i)=>out.push({key:`${k}#trc-${i}`,kind:'toc',title:grp,tt:(s==='toan'?'Tô số: ':'Tô chữ: ')+grp,title_en:(s==='toan'?'Trace numbers: ':'Trace letters: ')+grp,n:0,group:L('Tập viết','Handwriting'),gi:97,gens:[`trc_${cfg.grade}_${s}_${i}`]}))}

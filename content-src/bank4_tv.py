@@ -1,0 +1,90 @@
+# Ngân hàng câu hỏi gốc Tiếng Việt lớp 4. Góc học của bé tự soạn (không chép sách).
+# tvN = chủ điểm thứ N trong mục lục lớp 4.
+P, T, CUR = {}, [], {}
+def passage(topic, title, text):
+    pid = topic + 'abcdefgh'[sum(1 for k in P if k.rstrip('abcdefgh') == topic)]
+    P[pid] = dict(title=title, text=text); CUR[topic] = pid
+def q(topic, lv, text, ans, opts, steps, read=False, skill=None):
+    T.append(dict(topic=topic, lv=lv, q=text, a=ans, opts=opts, steps=steps, read=read, skill=skill, pid=CUR.get(topic) if read else None))
+LT, CN, DC, BP = 'Danh từ, động từ, tính từ', 'Chủ ngữ, vị ngữ, trạng ngữ', 'Dấu câu', 'Biện pháp tu từ'
+
+# ---------- tv1: Mỗi người một vẻ
+passage('tv1','Hai chị em','Chị Thảo thích vẽ, còn Hưng thích đá bóng. Chị ngồi hàng giờ bên giá vẽ, tô từng cánh hoa. Hưng thì chạy suốt buổi chiều trên sân cỏ. Có lần Hưng chê: "Vẽ gì mà chậm thế!" Chị chỉ cười. Đến ngày hội trường, tranh của chị được treo ở cửa lớp, còn đội bóng của Hưng giành giải nhì. Mẹ bảo: "Mỗi người một vẻ, ai cũng có điều đáng quý." Từ đó, Hưng không chê chị nữa, còn nhờ chị vẽ giúp lá cờ cho đội bóng.')
+q('tv1',1,'Chị Thảo thích làm gì?','vẽ tranh',['vẽ tranh','đá bóng','hát','nấu ăn'],['Đọc câu đầu.'],True)
+q('tv1',2,'Vì sao Hưng chê chị?','vì thấy chị vẽ rất chậm',['vì thấy chị vẽ rất chậm','vì chị vẽ xấu','vì chị không biết đá bóng','vì chị hay cãi'],['Đọc lời Hưng: "Vẽ gì mà chậm thế!"'],True)
+q('tv1',1,'Ở ngày hội trường, đội bóng của Hưng đạt giải gì?','giải nhì',['giải nhì','giải nhất','giải ba','không có giải'],['Đọc câu có "ngày hội trường".'],True)
+q('tv1',3,'Câu nói của mẹ muốn nhắn nhủ điều gì?','mỗi người có sở thích, khả năng riêng, đều đáng quý',['mỗi người có sở thích, khả năng riêng, đều đáng quý','chỉ nên học vẽ','đá bóng tốt hơn vẽ','không nên tham gia ngày hội'],['"Mỗi người một vẻ, ai cũng có điều đáng quý."'],True)
+q('tv1',3,'Chi tiết Hưng nhờ chị vẽ lá cờ cho đội bóng cho thấy điều gì?','Hưng đã hiểu và trân trọng tài năng của chị',['Hưng đã hiểu và trân trọng tài năng của chị','Hưng muốn trêu chị','Hưng không thích đá bóng nữa','chị Thảo bỏ vẽ'],['Từ chỗ chê, Hưng chuyển sang nhờ chị giúp: đã trân trọng chị.'],True)
+q('tv1',1,'Từ nào là danh từ?','giá vẽ',['giá vẽ','chạy','chậm','đáng quý'],['Danh từ là từ chỉ sự vật: giá vẽ.'],skill=LT)
+q('tv1',2,'Trong câu "Hưng chạy suốt buổi chiều trên sân cỏ.", từ nào là động từ?','chạy',['chạy','Hưng','sân cỏ','buổi chiều'],['Động từ chỉ hoạt động: chạy.'],skill=LT)
+q('tv1',3,'Chủ ngữ của câu "Tranh của chị được treo ở cửa lớp." là:','Tranh của chị',['Tranh của chị','được treo','ở cửa lớp','chị'],['Chủ ngữ trả lời câu hỏi "Cái gì được treo ở cửa lớp?": Tranh của chị.'],skill=CN)
+# ---------- tv2: Trải nghiệm và khám phá
+passage('tv2','Chiếc kính lúp','Sinh nhật mười tuổi, Minh được ông tặng một chiếc kính lúp. Minh soi chiếc lá bàng và reo lên: những đường gân lá hiện ra như những con đường nhỏ chằng chịt. Cậu soi tiếp đôi cánh bướm, thấy vô số vảy nhỏ li ti xếp như mái ngói. Minh ghi chép tất cả vào một cuốn sổ nhỏ. Ông bảo: "Thế giới quanh ta còn bao điều kì diệu, chỉ cần cháu chịu quan sát." Từ đó, cuốn sổ của Minh dày thêm mỗi ngày.')
+q('tv2',1,'Minh được ông tặng gì?','chiếc kính lúp',['chiếc kính lúp','chiếc ống nhòm','cuốn sổ','chiếc đồng hồ'],['Đọc câu đầu.'],True)
+q('tv2',2,'Qua kính lúp, những đường gân lá hiện ra như thế nào?','như những con đường nhỏ chằng chịt',['như những con đường nhỏ chằng chịt','như mái ngói','như những vì sao','như sợi chỉ thẳng'],['Đọc câu thứ hai.'],True)
+q('tv2',2,'Minh làm gì với những điều quan sát được?','ghi chép vào cuốn sổ nhỏ',['ghi chép vào cuốn sổ nhỏ','kể cho bạn nghe','vẽ lên tường','quên ngay'],['Đọc câu thứ tư.'],True)
+q('tv2',3,'Lời khuyên của ông muốn nói điều gì?','muốn khám phá thế giới phải chăm chú quan sát',['muốn khám phá thế giới phải chăm chú quan sát','kính lúp rất đắt','chỉ nên soi lá cây','không nên ghi chép'],['"…chỉ cần cháu chịu quan sát."'],True)
+q('tv2',3,'Câu "cuốn sổ của Minh dày thêm mỗi ngày" cho thấy điều gì?','Minh ngày càng say mê khám phá',['Minh ngày càng say mê khám phá','Minh mua thêm sổ','Minh không thích kính lúp','cuốn sổ bị ướt'],['Sổ dày thêm vì Minh ghi chép thêm mỗi ngày.'],True)
+q('tv2',2,'Câu "Những vảy nhỏ li ti xếp như mái ngói." sử dụng biện pháp gì?','so sánh',['so sánh','nhân hoá','điệp từ'],['Có từ "như" so sánh vảy bướm với mái ngói.'],skill=BP)
+q('tv2',2,'Từ nào là tính từ?','kì diệu',['kì diệu','quan sát','kính lúp','soi'],['Tính từ chỉ đặc điểm, tính chất: kì diệu.'],skill=LT)
+q('tv2',3,'Trạng ngữ trong câu "Sinh nhật mười tuổi, Minh được ông tặng một chiếc kính lúp." là:','Sinh nhật mười tuổi',['Sinh nhật mười tuổi','Minh','được ông tặng','một chiếc kính lúp'],['Trạng ngữ đứng đầu câu, chỉ thời gian, ngăn cách bằng dấu phẩy.'],skill=CN)
+# ---------- tv3: Niềm vui sáng tạo
+passage('tv3','Chiếc đèn lồng tái chế','Gần Tết Trung thu, lớp 4B thi làm đèn lồng. Lan không muốn mua đèn nhựa. Em gom những chai nhựa cũ, cắt thành cánh hoa, tô màu đỏ, vàng. Bố giúp em gắn một bóng đèn nhỏ chạy pin. Đêm hội, chiếc đèn của Lan tỏa ánh sáng lung linh như một bông sen. Cô giáo khen: "Sáng tạo không cần đắt tiền, chỉ cần có ý tưởng và đôi bàn tay khéo léo."')
+q('tv3',1,'Lớp 4B thi làm gì?','đèn lồng',['đèn lồng','bánh trung thu','diều giấy','mặt nạ'],['Đọc câu đầu.'],True)
+q('tv3',1,'Lan dùng vật liệu gì để làm đèn?','chai nhựa cũ',['chai nhựa cũ','giấy bóng kính mới','tre nứa','vải lụa'],['Đọc câu thứ ba.'],True)
+q('tv3',2,'Vì sao Lan không mua đèn nhựa?','vì Lan muốn tự làm đèn từ đồ cũ',['vì Lan muốn tự làm đèn từ đồ cũ','vì Lan không có tiền','vì cửa hàng đóng cửa','vì Lan không thích Trung thu'],['Lan gom chai cũ để tự làm.'],True)
+q('tv3',2,'Chiếc đèn tỏa sáng được so sánh với gì?','một bông sen',['một bông sen','ông trăng','ngôi sao','quả cam'],['Đọc câu có "lung linh".'],True)
+q('tv3',3,'Lời khen của cô giáo có ý nghĩa gì?','sáng tạo đến từ ý tưởng và sự khéo léo, không phải tiền bạc',['sáng tạo đến từ ý tưởng và sự khéo léo, không phải tiền bạc','nên mua đồ đắt tiền','chỉ người lớn mới sáng tạo','đèn nhựa đẹp hơn'],['Đọc lời cô giáo.'],True)
+q('tv3',2,'Từ nào là động từ?','gom',['gom','đỏ','chai nhựa','lung linh'],['"gom" chỉ hoạt động.'],skill=LT)
+q('tv3',3,'Dấu gạch ngang trong câu "Lan – cô bé lớp 4B – rất khéo tay." dùng để làm gì?','đánh dấu phần chú thích',['đánh dấu phần chú thích','đánh dấu lời nói','nối các từ trong liên danh'],['Phần giữa hai dấu gạch ngang giải thích thêm về Lan.'],skill=DC)
+q('tv3',3,'Vị ngữ của câu "Chiếc đèn của Lan tỏa ánh sáng lung linh." là:','tỏa ánh sáng lung linh',['tỏa ánh sáng lung linh','Chiếc đèn của Lan','ánh sáng','lung linh'],['Vị ngữ trả lời câu hỏi "làm gì?": tỏa ánh sáng lung linh.'],skill=CN)
+# ---------- tv4: Chắp cánh ước mơ
+passage('tv4','Ước mơ của Thành','Thành mơ lớn lên trở thành kĩ sư chế tạo rô-bốt. Em muốn làm những chú rô-bốt biết nhặt rác trên bãi biển. Mỗi tối, Thành đọc sách về máy móc và tập lắp ghép các mô hình nhỏ. Có lần mô hình đổ sập, Thành suýt bỏ cuộc. Bố động viên: "Ước mơ nào cũng cần những bậc thang, con cứ bước từng bậc." Thành lại kiên nhẫn làm lại. Cuối năm, mô hình rô-bốt nhặt rác của em được giải khuyến khích ở hội thi sáng tạo của trường.')
+q('tv4',1,'Thành mơ ước trở thành gì?','kĩ sư chế tạo rô-bốt',['kĩ sư chế tạo rô-bốt','bác sĩ','phi công','cầu thủ'],['Đọc câu đầu.'],True)
+q('tv4',2,'Thành muốn làm rô-bốt để làm gì?','nhặt rác trên bãi biển',['nhặt rác trên bãi biển','nấu ăn','dọn nhà','chơi bóng'],['Đọc câu thứ hai.'],True)
+q('tv4',2,'Mỗi tối Thành làm gì để thực hiện ước mơ?','đọc sách về máy móc và tập lắp mô hình',['đọc sách về máy móc và tập lắp mô hình','xem phim hoạt hình','chơi điện tử','đi ngủ sớm'],['Đọc câu thứ ba.'],True)
+q('tv4',3,'"Ước mơ nào cũng cần những bậc thang" có nghĩa là gì?','muốn đạt ước mơ phải cố gắng từng bước',['muốn đạt ước mơ phải cố gắng từng bước','cần xây cầu thang','ước mơ rất dễ đạt','nên bỏ ước mơ'],['Bậc thang là những bước cố gắng nhỏ dẫn tới ước mơ.'],True)
+q('tv4',3,'Kết quả cuối năm cho thấy bài học gì?','kiên trì sẽ đạt được thành quả',['kiên trì sẽ đạt được thành quả','gặp khó nên bỏ cuộc','chỉ cần may mắn','không nên thi'],['Thành kiên nhẫn làm lại và được giải.'],True)
+q('tv4',2,'Trong câu "Thành lại kiên nhẫn làm lại.", từ "kiên nhẫn" là từ loại gì?','tính từ',['tính từ','danh từ','động từ'],['"kiên nhẫn" chỉ tính chất, phẩm chất: tính từ.'],skill=LT)
+q('tv4',3,'Từ nào cùng nghĩa với "ước mơ"?','mơ ước',['mơ ước','thất vọng','chán nản','lo lắng'],['"mơ ước" có nghĩa giống "ước mơ".'],skill='Từ đồng nghĩa, trái nghĩa')
+q('tv4',3,'Trạng ngữ "Cuối năm" trong câu cuối bài chỉ gì?','thời gian',['thời gian','nơi chốn','nguyên nhân','mục đích'],['"Cuối năm" trả lời câu hỏi "Khi nào?".'],skill=CN)
+# ---------- tv5: Sống để yêu thương
+passage('tv5','Bà cụ bán rau','Đầu ngõ nhà Mai có một bà cụ bán rau. Sáng nào bà cũng ngồi từ sớm, bên mấy mớ rau muống xanh non. Một hôm trời mưa to, rau của bà chưa bán được bao nhiêu. Mai rủ mẹ mua giúp bà vài mớ. Mẹ còn mang cho bà một chiếc áo mưa. Bà cụ cảm động, rưng rưng nói: "Các cháu tốt quá." Mai thấy lòng ấm áp lạ thường, như có nắng trong ngày mưa.')
+q('tv5',1,'Bà cụ bán gì?','rau muống',['rau muống','hoa quả','bánh mì','cá'],['Đọc câu thứ hai.'],True)
+q('tv5',2,'Vì sao hôm đó rau của bà chưa bán được bao nhiêu?','vì trời mưa to',['vì trời mưa to','vì rau héo','vì bà đến muộn','vì rau đắt'],['Đọc câu thứ ba.'],True)
+q('tv5',2,'Mẹ Mai đã mang cho bà cụ thứ gì?','chiếc áo mưa',['chiếc áo mưa','chiếc ô','bát cơm','chiếc khăn'],['Đọc câu thứ năm.'],True)
+q('tv5',3,'Câu "như có nắng trong ngày mưa" thể hiện cảm xúc gì của Mai?','vui và ấm áp vì đã làm việc tốt',['vui và ấm áp vì đã làm việc tốt','buồn vì trời mưa','lạnh vì bị ướt','sợ hãi'],['Nắng tượng trưng cho niềm vui, sự ấm áp.'],True)
+q('tv5',3,'Câu chuyện khuyên em điều gì?','biết quan tâm, giúp đỡ người gặp khó khăn',['biết quan tâm, giúp đỡ người gặp khó khăn','không nên ra ngoài khi mưa','nên mua nhiều rau','chỉ giúp người thân'],['Mai và mẹ giúp bà cụ trong ngày mưa.'],True)
+q('tv5',2,'Từ nào thể hiện lòng nhân hậu?','thương người',['thương người','độc ác','ích kỉ','tham lam'],['"thương người" thể hiện lòng nhân hậu.'],skill='Từ ngữ theo chủ điểm')
+q('tv5',3,'Dấu ngoặc kép trong câu "Bà nói: "Các cháu tốt quá."" dùng để làm gì?','đánh dấu lời nói trực tiếp',['đánh dấu lời nói trực tiếp','đánh dấu từ ngữ đặc biệt','đánh dấu tên tác phẩm'],['Lời bà được đặt trong dấu ngoặc kép sau dấu hai chấm.'],skill=DC)
+q('tv5',2,'Chủ ngữ của câu "Bà cụ cảm động." là:','Bà cụ',['Bà cụ','cảm động','bà','cụ cảm động'],['"Ai cảm động?" – Bà cụ.'],skill=CN)
+# ---------- tv6: Uống nước nhớ nguồn
+passage('tv6','Thăm nghĩa trang liệt sĩ','Ngày 27 tháng 7, lớp em đến thăm nghĩa trang liệt sĩ của xã. Những hàng bia trắng thẳng tắp dưới hàng cây xanh. Chúng em thắp hương, quét dọn từng ngôi mộ. Bác cựu chiến binh kể về những người đã hi sinh khi tuổi còn rất trẻ để giữ bình yên cho quê hương. Cả lớp lặng im lắng nghe. Ra về, em tự nhủ phải học thật giỏi để xứng đáng với sự hi sinh ấy.')
+q('tv6',1,'Lớp em đến thăm nghĩa trang vào ngày nào?','ngày 27 tháng 7',['ngày 27 tháng 7','ngày 2 tháng 9','ngày 20 tháng 11','ngày 1 tháng 6'],['Đọc câu đầu.'],True)
+q('tv6',1,'Các bạn đã làm gì ở nghĩa trang?','thắp hương, quét dọn các ngôi mộ',['thắp hương, quét dọn các ngôi mộ','vui chơi','vẽ tranh','cắm trại'],['Đọc câu thứ ba.'],True)
+q('tv6',2,'Bác cựu chiến binh kể về điều gì?','những người hi sinh để giữ bình yên cho quê hương',['những người hi sinh để giữ bình yên cho quê hương','chuyện cổ tích','chuyện đi du lịch','chuyện học hành'],['Đọc câu thứ tư.'],True)
+q('tv6',2,'Chi tiết "Cả lớp lặng im lắng nghe" thể hiện thái độ gì?','xúc động, kính trọng',['xúc động, kính trọng','buồn chán','sợ hãi','vui đùa'],['Lặng im lắng nghe thể hiện sự xúc động và kính trọng.'],True)
+q('tv6',3,'Việc làm của lớp em thể hiện truyền thống gì?','uống nước nhớ nguồn',['uống nước nhớ nguồn','tôn sư trọng đạo','lá lành đùm lá rách','ăn quả nhớ kẻ trồng cây và chỉ trồng cây'],['Tưởng nhớ người có công là "uống nước nhớ nguồn".'],True)
+q('tv6',2,'Câu tục ngữ nào nói về lòng biết ơn?','Ăn quả nhớ kẻ trồng cây.',['Ăn quả nhớ kẻ trồng cây.','Có công mài sắt, có ngày nên kim.','Đi một ngày đàng, học một sàng khôn.','Tốt gỗ hơn tốt nước sơn.'],['"Ăn quả nhớ kẻ trồng cây" nhắc nhở lòng biết ơn.'],skill='Từ ngữ theo chủ điểm')
+q('tv6',3,'Câu nào có trạng ngữ chỉ nơi chốn?','Dưới hàng cây xanh, những hàng bia trắng thẳng tắp.',['Dưới hàng cây xanh, những hàng bia trắng thẳng tắp.','Ngày 27 tháng 7, lớp em đi thăm nghĩa trang.','Vì muốn tri ân, lớp em đến thăm nghĩa trang.','Lớp em đi thăm nghĩa trang.'],['"Dưới hàng cây xanh" trả lời câu hỏi "Ở đâu?".'],skill=CN)
+q('tv6',2,'Tên riêng nào viết đúng quy tắc?','Hai Bà Trưng',['Hai Bà Trưng','hai bà Trưng','Hai bà trưng','hai Bà trưng'],['Tên người, tên nhân vật lịch sử viết hoa chữ cái đầu mỗi tiếng.'],skill='Viết hoa tên riêng')
+# ---------- tv7: Quê hương trong tôi
+passage('tv7','Bến sông quê ngoại','Quê ngoại em có một bến sông nhỏ. Sáng sớm, mặt sông phủ một lớp sương mỏng như tấm khăn voan. Những chiếc thuyền nan chở rau, chở trái cây lướt nhẹ về chợ. Chiều về, lũ trẻ trong xóm nhảy ùm xuống tắm, tiếng cười vang cả khúc sông. Dù đã về thành phố, em vẫn nhớ mãi dòng sông hiền hòa ấy, như nhớ nụ cười móm mém của bà ngoại.')
+q('tv7',1,'Sáng sớm, mặt sông được tả như thế nào?','phủ lớp sương mỏng như khăn voan',['phủ lớp sương mỏng như khăn voan','đầy rác','sóng to dữ dội','cạn khô'],['Đọc câu thứ hai.'],True)
+q('tv7',2,'Những chiếc thuyền nan chở gì?','rau và trái cây',['rau và trái cây','cá và tôm','cát và đá','khách du lịch'],['Đọc câu thứ ba.'],True)
+q('tv7',2,'Buổi chiều, lũ trẻ làm gì ở bến sông?','nhảy xuống tắm, cười vang',['nhảy xuống tắm, cười vang','câu cá','thả diều','đá bóng'],['Đọc câu thứ tư.'],True)
+q('tv7',3,'Tác giả so sánh nỗi nhớ dòng sông với điều gì?','nhớ nụ cười móm mém của bà ngoại',['nhớ nụ cười móm mém của bà ngoại','nhớ thành phố','nhớ trường học','nhớ bạn bè'],['Đọc câu cuối.'],True)
+q('tv7',3,'Bài văn thể hiện tình cảm gì của em?','tình yêu, nỗi nhớ quê hương',['tình yêu, nỗi nhớ quê hương','sự chán ghét','nỗi sợ hãi','sự tức giận'],['Em vẫn nhớ mãi dòng sông quê ngoại.'],True)
+q('tv7',2,'Câu "Dòng sông hiền hòa ôm lấy ngôi làng." sử dụng biện pháp gì?','nhân hoá',['nhân hoá','so sánh','liệt kê'],['Dòng sông được tả bằng hoạt động của người ("ôm lấy").'],skill=BP)
+q('tv7',3,'Từ nào là tính từ trong câu "Những chiếc thuyền nan lướt nhẹ về chợ."?','nhẹ',['nhẹ','thuyền nan','lướt','chợ'],['"nhẹ" chỉ tính chất của hoạt động lướt.'],skill=LT)
+q('tv7',2,'Từ nào trái nghĩa với "hiền hòa"?','dữ dội',['dữ dội','êm đềm','hiền lành','dịu dàng'],['"hiền hòa" trái nghĩa với "dữ dội".'],skill='Từ đồng nghĩa, trái nghĩa')
+# ---------- tv8: Vì một thế giới bình yên
+passage('tv8','Những con hạc giấy của lớp em','Cô giáo kể cho lớp nghe về những con hạc giấy mà trẻ em khắp thế giới gấp để cầu mong hòa bình. Cả lớp em quyết định gấp một nghìn con hạc. Mỗi bạn gấp một ít vào giờ ra chơi. Có bạn gấp chưa đẹp, các bạn khác kiên nhẫn chỉ cách. Sau hai tuần, một nghìn con hạc đủ màu sắc được treo kín hành lang. Trên mỗi con hạc có một lời ước: "Mong mọi trẻ em đều được đến trường, được sống trong bình yên."')
+q('tv8',1,'Lớp em quyết định gấp bao nhiêu con hạc?','một nghìn',['một nghìn','một trăm','mười','năm trăm'],['Đọc câu thứ hai.'],True)
+q('tv8',1,'Các bạn gấp hạc vào lúc nào?','giờ ra chơi',['giờ ra chơi','giờ học toán','buổi tối','cuối tuần ở nhà'],['Đọc câu thứ ba.'],True)
+q('tv8',2,'Khi có bạn gấp chưa đẹp, các bạn khác làm gì?','kiên nhẫn chỉ cách',['kiên nhẫn chỉ cách','chê bai','bỏ mặc','gấp thay'],['Đọc câu thứ tư.'],True)
+q('tv8',3,'Những con hạc giấy thể hiện mong ước gì?','mong hòa bình, trẻ em được đến trường',['mong hòa bình, trẻ em được đến trường','mong được đi chơi','mong có đồ chơi mới','mong được nghỉ học'],['Đọc lời ước trên mỗi con hạc.'],True)
+q('tv8',3,'Việc cả lớp cùng gấp hạc cho thấy điều gì?','tinh thần đoàn kết, chung tay vì hòa bình',['tinh thần đoàn kết, chung tay vì hòa bình','các bạn không thích học','chỉ cô giáo làm việc','các bạn thích trang trí'],['Cả lớp cùng góp sức, giúp nhau để hoàn thành.'],True)
+q('tv8',2,'Từ nào trái nghĩa với "hòa bình"?','chiến tranh',['chiến tranh','bình yên','thanh bình','yên ổn'],['"hòa bình" trái nghĩa với "chiến tranh".'],skill='Từ đồng nghĩa, trái nghĩa')
+q('tv8',3,'Câu nào là câu khiến?','Các em hãy cùng gấp hạc nhé!',['Các em hãy cùng gấp hạc nhé!','Cả lớp gấp hạc.','Hạc giấy đẹp quá!','Bạn gấp được mấy con?'],['Câu khiến dùng để đề nghị, thường có "hãy", "nhé".'],skill=DC)
+q('tv8',2,'Danh từ trong câu "Hạc giấy treo kín hành lang." gồm:','hạc giấy, hành lang',['hạc giấy, hành lang','treo, kín','kín, hành lang','hạc giấy, treo'],['Danh từ chỉ sự vật: hạc giấy, hành lang.'],skill=LT)

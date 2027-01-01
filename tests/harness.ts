@@ -13,7 +13,7 @@ export interface AppHandle { w: any; t: any; close(): void }
 
 export async function bootApp(hash = '#hoc-bai'): Promise<AppHandle> {
   const markup = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<body>([\s\S]*?)<script/)![1];
-  const data = [3, 1, 2, 4, 5].map(g => fs.readFileSync(path.join(ROOT, `public/content/data${g}.js`), 'utf8')).join('\n;\n') + '\n;\n' + fs.readFileSync(path.join(ROOT, 'public/content/bank3.js'), 'utf8');
+  const data = [3, 1, 2, 4, 5].map(g => fs.readFileSync(path.join(ROOT, `public/content/data${g}.js`), 'utf8')).join('\n;\n') + '\n;\n' + [1, 2, 3, 4, 5].map(g => path.join(ROOT, `public/content/bank${g}.js`)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n;\n');
   const app = '"use strict";\n' + legacySource()
     .replace(/import\.meta\.env\.BASE_URL/g, "''")
     .replace(/import\.meta\.env\.MODE/g, "'test'")
