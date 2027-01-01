@@ -42,3 +42,43 @@ describe.each([1, 2, 3, 4, 5])('lớp %i', g => {
     expect(total).toBeGreaterThan(2000);
   }, 120_000);
 });
+
+describe('ngân hàng câu hỏi gốc lớp 3', () => {
+  it('mỗi chủ đề gắn được vào bài trong mục lục và mọi câu hợp lệ', async () => {
+    const t = A.t;
+    t.cfg.grade = 3;
+    await t.loadGrade(3);
+    const ids = Object.keys(t.BKL);
+    expect(ids.length).toBeGreaterThan(60);
+    const used = new Set<string>();
+    for (const s of ['toan', 'tv']) for (const it of t.itemsOf(s)) for (const g of it.gens || []) if (t.BKL[g]) used.add(g);
+    expect(ids.filter(id => !used.has(id))).toEqual([]);
+    const problems: string[] = [];
+    for (const id of ids) for (let r = 0; r < 30; r++) {
+      const q = t.GEN[id]();
+      if (![1, 2, 3].includes(q.lv)) problems.push(`${id} thiếu mức: ${q.q}`);
+      if (!t.right(q, [].concat(q.answer)[0])) problems.push(`${id} sai đáp án: ${q.q}`);
+      if (q.type === 'choice' && !q.options.includes(q.answer)) problems.push(`${id} lựa chọn lỗi: ${q.q}`);
+      if (!t.stepsOf(q).length) problems.push(`${id} thiếu cách làm: ${q.q}`);
+      t.qH(q, 0);
+    }
+    expect(problems.slice(0, 10)).toEqual([]);
+  });
+
+  it('đề thi thử ghép đủ câu, xếp từ mức 1 đến mức 3, Tiếng Việt mở đầu bằng bài đọc', async () => {
+    const t = A.t;
+    t.cfg.grade = 3;
+    for (const [s, n] of [['toan', 12], ['tv', 10]] as const) {
+      const gens = [...new Set(t.itemsOf(s).filter((x: any) => x.gens).flatMap((x: any) => x.gens))] as string[];
+      for (let r = 0; r < 20; r++) {
+        const qs = t.levelExam(s, gens, n);
+        expect(qs.length).toBe(n);
+        expect(new Set(qs.map((q: any) => q.q)).size).toBe(n);
+        const tail = qs.filter((q: any) => !q.passage).map((q: any) => q.lv || 1);
+        expect(tail).toEqual([...tail].sort((a, b) => a - b));
+        expect(qs.some((q: any) => q.lv === 3)).toBe(true);
+        if (s === 'tv') expect(qs[0].passage).toBeTruthy();
+      }
+    }
+  });
+});

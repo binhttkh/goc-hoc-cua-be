@@ -25,6 +25,48 @@ function gensFor(gen,toc,gi){
 function genQs(list,n=6){const out=[],seen=new Set();let k=0,tries=0;const l=list.slice().sort(()=>Math.random()-.5);
  while(out.length<n&&tries<60){tries++;const q=GEN[l[k++%l.length]]();if(!seen.has(q.q)){seen.add(q.q);out.push(q)}}return out.sort((a,b)=>(a.passage?a.passage.title:'').localeCompare(b.passage?b.passage.title:''))}
 
+/* ngân hàng câu hỏi gốc theo mức độ (public/content/bank<lớp>.js, sinh từ content-src/) */
+const BANKS=[3],BKG={},BKL={};
+function loadBank(g){if(!BANKS.includes(g))return Promise.resolve();if(BKG[g])return Promise.resolve();
+ return new Promise(res=>{const done=()=>{regBank(g);res()};if((window.BANK||{})[g])return done();
+  const s=document.createElement('script');s.src=`${import.meta.env.BASE_URL}${__CONTENT__}bank${g}.js`;s.onload=done;s.onerror=()=>res();document.head.appendChild(s)})}
+function bankQ(x,subj,topic,g){
+ const P=x.r?((window.BANK[g]||{}).passages||{})[topic]:null;
+ let sk=x.k||(x.r?'Đọc hiểu':null),ske=null;
+ if(!sk){const f=GEN[topic];if(f){try{const y=f();sk=y.skill;ske=y.skill_en}catch(e){}}}
+ sk=sk||(subj==='toan'?'Giải toán':'Luyện từ và câu');ske=ske||SKEN[sk]||sk;
+ const d=CARDS('Cách làm','How to solve',x.s,x.s);let q;
+ if(x.o){const o=x.o.slice().sort(()=>Math.random()-.5);q=CH(x.q,x.q,o,x.a,sk,ske,d,o);q.explain=x.s[x.s.length-1];q.explain_en=q.explain}
+ else q=Q(x.q,x.q,x.a,sk,ske,d);
+ q.lv=x.lv;q.bank=1;if(P)q.passage={title:P.title,text:P.text};return q}
+function regBank(g){const B=(window.BANK||{})[g];if(!B||BKG[g])return;BKG[g]={};
+ ['toan','tv'].forEach(subj=>{const S=B[subj]||{};BKG[g][subj]={};
+  Object.keys(S).forEach(topic=>{
+   const parts=subj==='tv'?[['',S[topic].filter(x=>!x.r)],['r',S[topic].filter(x=>x.r)]]:[['',S[topic]]];
+   parts.forEach(([suf,L2])=>{if(!L2.length)return;const id=`bk${g}_${subj}_${topic}${suf}`;
+    BKL[id]=L2.map(x=>({x,subj,topic,g}));GEN[id]=()=>{const e=pick(BKL[id]);return bankQ(e.x,e.subj,e.topic,e.g)};
+    BKG[g][subj][topic+suf]=id})})})}
+/* bộ đề ngân hàng đi kèm các bộ tạo đề của một bài: Toán theo tên bộ tạo đề; Tiếng Việt: tvN lấy luyện từ và câu, tvdhN lấy bài đọc chủ điểm N */
+function bankGens(s,gens){const B=(BKG[cfg.grade]||{})[s];if(!B||!gens)return [];
+ const out=[];gens.forEach(x=>{let id=B[x];const m=/^tvdh(\d+)$/.exec(x);if(m)id=B['tv'+m[1]+'r'];if(id&&!out.includes(id))out.push(id)});return out}
+/* đề thi ghép theo tỉ lệ mức 1 ≈ 50%, mức 2 ≈ 30%, mức 3 ≈ 20%, xếp từ dễ đến khó */
+function levelExam(s,gens,n){
+ const bk=[...new Set(gens.filter(x=>BKL[x]))],plain=gens.filter(x=>!BKL[x]),pool=bk.flatMap(id=>BKL[id]);
+ const take=(L2,k)=>L2.slice().sort(()=>Math.random()-.5).slice(0,k);
+ const mk=e=>bankQ(e.x,e.subj,e.topic,e.g);let head=[];
+ if(s==='tv'){const rd=bk.filter(id=>id.endsWith('r'));if(rd.length){const id=pick(rd);head=BKL[id].slice().sort((a,b)=>a.x.lv-b.x.lv).slice(0,Math.min(5,Math.ceil(n/2))).map(mk)}}
+ const rest=pool.filter(e=>!e.x.r),m=n-head.length;
+ let n3=Math.round(m*.2),n2=Math.round(m*.3);
+ const L3=take(rest.filter(e=>e.x.lv===3),n3),L2b=take(rest.filter(e=>e.x.lv===2),n2);
+ const need1=m-L3.length-L2b.length,L1=take(rest.filter(e=>e.x.lv===1),need1);
+ const seen=new Set(head.map(q=>q.q)),uniq=L3=>L3.filter(q=>!seen.has(q.q)&&(seen.add(q.q),true));
+ const gq=plain.length?genQs(plain,need1-L1.length+6).filter(q=>q.type!=='trace'&&q.type!=='speak'&&!(head.length&&q.passage)):[];
+ const lv1=uniq([...L1.map(mk),...gq.map(q=>(q.lv=q.lv||1,q))]).slice(0,need1);
+ let out=[...head,...lv1,...uniq(L2b.map(mk)),...uniq(L3.map(mk))];
+ if(out.length<n)out=out.concat(uniq(take(rest,n).map(mk)).slice(0,n-out.length));
+ const tail=out.filter(q=>!q.passage).sort((a,b)=>(a.lv||1)-(b.lv||1));
+ return [...out.filter(q=>q.passage),...tail].slice(0,n)}
+
 /* bài mẫu cũ */
 const TVC=[{name:'Sự vật',name_en:'Naming words',hint:'Gọi tên người, con vật, đồ vật, cây cối. Ví dụ: bạn Lan, con mèo, cái bàn.',hint_en:'Names of people, animals, things or plants. For example: bạn Lan, con mèo, cái bàn.'},{name:'Hoạt động',name_en:'Action words',hint:'Chỉ việc làm, cử động. Thử hỏi: đang làm gì? Ví dụ: chạy, đọc, viết.',hint_en:'Things we do or ways we move. Ask: what is someone doing? For example: chạy, đọc, viết.'},{name:'Đặc điểm',name_en:'Describing words',hint:'Chỉ màu sắc, hình dáng, tính nết. Thử hỏi: như thế nào? Ví dụ: đỏ, cao, ngoan.',hint_en:'Colours, shapes or personality. Ask: what is it like? For example: đỏ, cao, ngoan.'}];
 const TNC=[{name:'Thực vật',name_en:'Plants',hint:'Cây cối: có rễ, thân, lá, đứng yên một chỗ để lớn lên.',hint_en:'Plants have roots, stems and leaves, and grow in one place.'},{name:'Động vật',name_en:'Animals',hint:'Con vật: tự di chuyển được, phải ăn thức ăn để sống.',hint_en:'Animals can move by themselves and must eat food to live.'}];
@@ -38,7 +80,7 @@ const BASE=[
 
 /* danh sách bài của một môn */
 function itemsOf(s){const out=[],k=tocKey(s),toc=tocOf(s);
- if(toc)toc.forEach((g,gi)=>g.items.forEach((it,ii)=>{let gens=gensFor(it.gen,toc,gi);if(s==='am'&&gens)gens=gens.concat(['amMix']);out.push({key:`${k}#${gi}-${ii}`,kind:'toc',title:it.n?`Bài ${it.n}: ${it.t}`:it.t,n:it.n||0,tt:it.t,group:g.g,gi,gens})}));
+ if(toc)toc.forEach((g,gi)=>g.items.forEach((it,ii)=>{let gens=gensFor(it.gen,toc,gi);if(s==='am'&&gens)gens=gens.concat(['amMix']);if(gens){const bg=bankGens(s,gens);if(bg.length)gens=gens.concat(bg)}out.push({key:`${k}#${gi}-${ii}`,kind:'toc',title:it.n?`Bài ${it.n}: ${it.t}`:it.t,n:it.n||0,tt:it.t,group:g.g,gi,gens})}));
  if(s==='am')EAR.forEach(([g,t],i)=>out.push({key:`${k}#ear-${i}`,kind:'toc',title:t,tt:t,n:0,group:L('Luyện tai cùng đàn','Ear training'),gi:99,gens:[g]}));
  if(s==='ta')[['taSay','Đọc to từ vựng','Say the words'],['taSaySent','Đọc to câu ngắn','Say short sentences']].forEach(([g,t,te],i)=>out.push({key:`${k}#say-${i}`,kind:'toc',title:t,tt:t,title_en:te,n:0,group:L('Luyện phát âm','Pronunciation'),gi:98,gens:[g]}));
  {const T=(TRS[cfg.grade]||{})[s];if(T)T.forEach((grp,i)=>out.push({key:`${k}#trc-${i}`,kind:'toc',title:grp,tt:(s==='toan'?'Tô số: ':'Tô chữ: ')+grp,title_en:(s==='toan'?'Trace numbers: ':'Trace letters: ')+grp,n:0,group:L('Tập viết','Handwriting'),gi:97,gens:[`trc_${cfg.grade}_${s}_${i}`]}))}

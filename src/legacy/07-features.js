@@ -49,7 +49,7 @@ const exInfo=(g,s)=>{const X=EXSPEC(g,s);return `${L(`${X.n} câu · ${X.mins} p
 const examItems=s=>itemsOf(s).filter(it=>it.kind==='toc'&&it.gens&&!/#(ear|say|trc)-/.test(it.key)&&!/nâng cao|thử thách/i.test(it.group||''));
 function startExam(s,ek){const E=EK.find(x=>x[0]===ek)||EK[1],its=examItems(s);if(!its.length)return false;const a=Math.floor(its.length*E[3]),b=Math.max(a+1,Math.ceil(its.length*E[4]));
  let pool=its.slice(a,b);if(ek==='ck2')pool=pool.concat(its.slice(Math.floor(its.length/2)));
- const X=EXSPEC(cfg.grade,s),gens=[...new Set(pool.flatMap(it=>it.gens))],qs=genQs(gens,X.n).filter(q=>q.type!=='trace'&&q.type!=='speak');if(!qs.length)return false;
+ const X=EXSPEC(cfg.grade,s),gens=[...new Set(pool.flatMap(it=>it.gens))],qs=gens.some(x=>BKL[x])?levelExam(s,gens,X.n):genQs(gens,X.n).filter(q=>q.type!=='trace'&&q.type!=='speak');if(!qs.length)return false;
  st.px={key:'__exam',kind:'exam',s,ek,title:`Thi thử ${SN(s)}: ${E[1]}`,title_en:`Practice test, ${SN(s)}: ${E[2]}`,les:{qs},mins:X.mins,end:Date.now()+X.mins*60000};st.subj=s;st.list=false;reset();go('hoc-bai');return true}
 const sc10=(ok,n)=>Math.round(ok/n*20)/2;
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};

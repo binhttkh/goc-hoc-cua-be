@@ -99,3 +99,9 @@ nav .ni{font-size:18px;line-height:1}
 .er{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"s s x" "d d f";gap:8px;align-items:center}
 .er .s{grid-area:s}.er input[type=date]{grid-area:d}.er .df{grid-area:f}.er .x{grid-area:x;min-width:0;padding:0 16px;justify-self:end}
 .er input,.er select{width:100%;min-width:0}
+
+/* nhãn mức độ câu hỏi (ngân hàng câu gốc, đề thi thử) */
+.lvb{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.72em;font-weight:700;vertical-align:2px;white-space:nowrap;
+ background:light-dark(#e8f5e9,#1b3a24);color:light-dark(#2e7d32,#a5d6a7)}
+.lvb.lv2{background:light-dark(#e3f2fd,#16324a);color:light-dark(#1565c0,#90caf9)}
+.lvb.lv3{background:light-dark(#fff3e0,#45300f);color:light-dark(#e65100,#ffcc80)}

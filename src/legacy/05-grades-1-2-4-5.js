@@ -152,5 +152,7 @@ function tvG(g,k,V){const P=a=>a.split('|');
  if(k==='ord'&&V.ord)return ordQ(pick(V.ord),true);
  if(V.q)return quiz(pick(V.q),'Luyện từ và câu');
  return quiz('Chữ cái đầu câu phải viết thế nào?|Viết hoa|Viết thường|Viết nghiêng|Chữ cái đầu câu phải viết hoa.','Chính tả')}
-function loadGrade(g){if(GLOADED[g])return Promise.resolve();return new Promise(res=>{if((window.GD||{})[g]){buildGrade(g);return res()}const s=document.createElement('script');s.src=`${import.meta.env.BASE_URL}${__CONTENT__}data${g}.js`;s.onload=()=>{buildGrade(g);res()};s.onerror=()=>res();document.head.appendChild(s)})}
+/* ngân hàng câu gốc tải ngầm, không chặn lúc mở app */
+function loadGrade(g){loadBank(g);return loadGradeData(g)}
+function loadGradeData(g){if(GLOADED[g])return Promise.resolve();return new Promise(res=>{if((window.GD||{})[g]){buildGrade(g);return res()}const s=document.createElement('script');s.src=`${import.meta.env.BASE_URL}${__CONTENT__}data${g}.js`;s.onload=()=>{buildGrade(g);res()};s.onerror=()=>res();document.head.appendChild(s)})}
 

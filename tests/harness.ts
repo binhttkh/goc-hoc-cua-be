@@ -13,13 +13,13 @@ export interface AppHandle { w: any; t: any; close(): void }
 
 export async function bootApp(hash = '#hoc-bai'): Promise<AppHandle> {
   const markup = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<body>([\s\S]*?)<script/)![1];
-  const data = [3, 1, 2, 4, 5].map(g => fs.readFileSync(path.join(ROOT, `public/content/data${g}.js`), 'utf8')).join('\n;\n');
+  const data = [3, 1, 2, 4, 5].map(g => fs.readFileSync(path.join(ROOT, `public/content/data${g}.js`), 'utf8')).join('\n;\n') + '\n;\n' + fs.readFileSync(path.join(ROOT, 'public/content/bank3.js'), 'utf8');
   const app = '"use strict";\n' + legacySource()
     .replace(/import\.meta\.env\.BASE_URL/g, "''")
     .replace(/import\.meta\.env\.MODE/g, "'test'")
     .replace(/import\.meta\.env/g, '({})')
     .replace(/__CONTENT__/g, "'content/'")
-    .replace('const hot=window.claude?.hot;', 'window.__t={GEN,stepsOf,right,genQs,itemsOf,cfg,subjOf,loadGrade,qH,spk,render,picHTML,store,st:()=>st};const hot=window.claude?.hot;');
+    .replace('const hot=window.claude?.hot;', 'window.__t={GEN,BKL,levelExam,bankGens,stepsOf,right,genQs,itemsOf,cfg,subjOf,loadGrade,qH,spk,render,picHTML,store,st:()=>st};const hot=window.claude?.hot;');
   const html = `<!DOCTYPE html><html><head></head><body>${markup}<script>${data}</script><script>${app}</script></body></html>`;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously', url: 'https://example.test/' + hash, pretendToBeVisual: true,
