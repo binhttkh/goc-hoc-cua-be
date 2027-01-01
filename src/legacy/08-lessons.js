@@ -31,7 +31,7 @@ function loadBank(g){if(!BANKS.includes(g))return Promise.resolve();if(BKG[g])re
  return new Promise(res=>{const done=()=>{regBank(g);res()};if((window.BANK||{})[g])return done();
   const s=document.createElement('script');s.src=`${import.meta.env.BASE_URL}${__CONTENT__}bank${g}.js`;s.onload=done;s.onerror=()=>res();document.head.appendChild(s)})}
 function bankQ(x,subj,topic,g){
- const P=x.r?((window.BANK[g]||{}).passages||{})[topic]:null;
+ const P=x.r?((window.BANK[g]||{}).passages||{})[x.p||topic]:null;
  let sk=x.k||(x.r?'Đọc hiểu':null),ske=null;
  if(!sk){const f=GEN[topic];if(f){try{const y=f();sk=y.skill;ske=y.skill_en}catch(e){}}}
  sk=sk||(subj==='toan'?'Giải toán':'Luyện từ và câu');ske=ske||SKEN[sk]||sk;
@@ -54,7 +54,7 @@ function levelExam(s,gens,n){
  const bk=[...new Set(gens.filter(x=>BKL[x]))],plain=gens.filter(x=>!BKL[x]),pool=bk.flatMap(id=>BKL[id]);
  const take=(L2,k)=>L2.slice().sort(()=>Math.random()-.5).slice(0,k);
  const mk=e=>bankQ(e.x,e.subj,e.topic,e.g);let head=[];
- if(s==='tv'){const rd=bk.filter(id=>id.endsWith('r'));if(rd.length){const id=pick(rd);head=BKL[id].slice().sort((a,b)=>a.x.lv-b.x.lv).slice(0,Math.min(5,Math.ceil(n/2))).map(mk)}}
+ if(s==='tv'){const rd=bk.filter(id=>id.endsWith('r'));if(rd.length){const id=pick(rd),ps=[...new Set(BKL[id].map(e=>e.x.p))],pp=pick(ps);head=BKL[id].filter(e=>e.x.p===pp).sort((a,b)=>a.x.lv-b.x.lv).slice(0,Math.min(5,Math.ceil(n/2))).map(mk)}}
  const rest=pool.filter(e=>!e.x.r),m=n-head.length;
  let n3=Math.round(m*.2),n2=Math.round(m*.3);
  const L3=take(rest.filter(e=>e.x.lv===3),n3),L2b=take(rest.filter(e=>e.x.lv===2),n2);

@@ -30,7 +30,7 @@ def check(items, subj):
 def pack(it):
     d = {'lv': it['lv'], 'q': it['q'], 'a': it['a'], 's': it['steps']}
     if it.get('opts'): d['o'] = it['opts']
-    if it.get('read'): d['r'] = 1
+    if it.get('read'): d['r'] = 1; d['p'] = it['pid']
     if it.get('skill'): d['k'] = it['skill']
     return d
 
@@ -40,7 +40,10 @@ def main():
     tv, P = tvm['T'], tvm['P']
     errs = check(toan, 'toan') + check(tv, 'tv')
     for it in tv:
-        if it.get('read') and it['topic'] not in P: errs.append(f"tv [{it['topic']}]: thiếu bài đọc")
+        if it.get('read') and it.get('pid') not in P: errs.append(f"tv [{it['topic']}]: thiếu bài đọc")
+    from collections import Counter
+    for pid, c in Counter(it['pid'] for it in tv if it.get('read')).items():
+        if c < 5: errs.append(f"tv bài đọc {pid}: chỉ có {c} câu, cần ít nhất 5")
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     bank = {'toan': {}, 'tv': {}, 'passages': P}

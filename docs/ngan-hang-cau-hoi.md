@@ -6,8 +6,8 @@ Ngân hàng do Góc học của bé tự soạn. Nội dung bám theo mục lụ
 
 | Lớp | Môn | Số câu | Mức 1 / 2 / 3 | Ghi chú |
 |---|---|---|---|---|
-| 3 | Toán | 175 | 21 / 95 / 59 | 59 dạng bài, nhiều bài toán có lời văn hai bước |
-| 3 | Tiếng Việt | 72 | 19 / 44 / 9 | 8 bài đọc mới viết (mỗi chủ điểm một bài), luyện từ và câu, chính tả |
+| 3 | Toán | 280 | 86 / 99 / 95 | 63 dạng bài, nhiều bài toán có lời văn hai, ba bước |
+| 3 | Tiếng Việt | 137 | 38 / 61 / 38 | 16 bài đọc mới viết (mỗi chủ điểm hai bài), luyện từ và câu, đặt câu hỏi cho bộ phận câu, chính tả |
 
 Các mức theo Thông tư 27/2020: mức 1 là nhận biết, mức 2 là hiểu và kết nối, mức 3 là vận dụng.
 
@@ -26,7 +26,7 @@ Các mức theo Thông tư 27/2020: mức 1 là nhận biết, mức 2 là hiể
 
 1. Sửa file trong `content-src/`:
    - Toán: `bank3_toan.py`, mỗi câu là một lệnh `q(chủ đề, mức, đề, đáp án, các bước, biểu thức kiểm tra, opts=[...])`.
-   - Tiếng Việt: `bank3_tv.py`. Bài đọc khai báo bằng `passage(...)`, câu hỏi khai báo bằng `q(..., read=True)` nếu dựa vào bài đọc, hoặc `skill='...'` nếu là câu luyện từ và câu.
+   - Tiếng Việt: `bank3_tv.py`. Bài đọc khai báo bằng `passage(...)` (một chủ điểm có thể có nhiều bài; mỗi bài cần ít nhất 5 câu), câu hỏi khai báo bằng `q(..., read=True)` nếu dựa vào bài đọc vừa khai báo ngay trên, hoặc `skill='...'` nếu là câu luyện từ và câu.
    - "Chủ đề" phải là tên bộ tạo đề có trong mục lục, ví dụ `add3` hoặc `tv5`.
 2. Chạy `python3 content-src/build_bank.py`. Script dừng với lỗi nếu gặp một trong các trường hợp:
    - đáp án Toán không khớp biểu thức kiểm tra;
