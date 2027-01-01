@@ -58,3 +58,44 @@ nav .ni{font-size:18px;line-height:1}
 @media(min-width:761px) and (max-width:1100px){
  .learn{grid-template-columns:minmax(200px,240px) 1fr!important}
 }
+/* ===== hộp "Ai đang học?" ===== */
+.ppb{max-width:520px;text-align:left}
+.ppb h2{text-align:center;margin:0 0 6px}
+.ppl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0 18px}
+.ppi{position:relative;display:block}
+.ppk{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:118px;min-height:132px;padding:12px 8px;border-radius:20px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ppk svg{width:54px;height:54px}.ppk b{font:800 16px/1.2 "Baloo 2",sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppk small{color:var(--mut);font-weight:700}
+.ppi.on .ppk{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+.ppon{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.ppdel{position:absolute;top:-8px;right:-8px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;line-height:1;cursor:pointer}
+.ppdel:hover{color:var(--coral);border-color:var(--coral)}
+.ppname{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;font-weight:800}
+.ppadd{border:2px dashed var(--line);border-radius:18px;padding:0 14px;margin:0 0 14px}
+.ppadd[open]{padding-bottom:14px}
+.ppadd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:800}
+.ppadd summary::-webkit-details-marker{display:none}
+.ppadd summary small{color:var(--mut);font-weight:700}
+.ppplus{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-size:16px;line-height:1;transition:transform .2s}
+.ppadd[open] .ppplus{transform:rotate(45deg)}
+.ppform{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:end}
+.ppform .fl{display:flex;flex-direction:column;gap:6px;margin:0;font-weight:800}
+.ppform input,.ppform select,.ppname input{width:100%;height:52px;min-height:0;box-sizing:border-box}
+.ppcreate{width:100%;margin-top:12px}
+.ppfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ppfoot p{margin:0}
+.ppfoot .ghost{flex:none;min-width:110px}
+@media(max-width:480px){.ppform{grid-template-columns:1fr}.ppk{width:108px}}
+/* hộp chọn lớp: các ô lớp luôn căn giữa */
+.gpl{display:flex;flex-wrap:wrap;justify-content:center}
+.gpl>*{flex:0 0 calc(20% - 8px)}
+@media(max-width:480px){.gpl>*{flex-basis:calc(33.33% - 7px)}}
+/* ô tick: ngang dòng chữ đầu tiên */
+.chk input{min-height:0;margin:2px 0 0}
+/* mục thu gọn (details) có mũi tên rõ ràng */
+.pc details>summary{cursor:pointer}
+.pc details>summary::after{content:" ›";color:var(--mut)}
+.pc details[open]>summary::after{content:" ⌄"}
+/* lịch kiểm tra: môn + nút xoá ở hàng trên; ngày và độ khó chia đôi hàng dưới */
+.er{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"s s x" "d d f";gap:8px;align-items:center}
+.er .s{grid-area:s}.er input[type=date]{grid-area:d}.er .df{grid-area:f}.er .x{grid-area:x;min-width:0;padding:0 16px;justify-self:end}
+.er input,.er select{width:100%;min-width:0}

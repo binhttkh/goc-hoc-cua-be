@@ -104,6 +104,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  else if(t.id==='tts2'||t.id==='tts'){cfg.tts=t.checked;save()}
  else if(t.id==='sfx2'){cfg.sfx=t.checked;save();if(cfg.sfx)sfx('ok')}
  else if(t.id==='lim'){cfg.lim=+t.value||0;save()}
+ else if(t.id==='exs'){const k=$('#exk'),cur=k.value,ks=exKinds(cfg.grade,t.value);k.innerHTML=ks.map(e=>`<option value="${e[0]}"${e[0]===cur?' selected':''}>${L(e[1],e[2])}</option>`).join('');const i=$('#exinfo');if(i)i.textContent=exInfo(cfg.grade,t.value)}
  else if(t.id==='brk2'){cfg.brk=+t.value||0;save()}
  else if(t.id==='plk'){if(t.checked)cfg.plock=true;else cfg.plock=false;save()}
 });
@@ -128,5 +129,6 @@ function showGradePick(){if($('#gp'))return;const d=document.createElement('div'
  d.innerHTML=`<div class="gpb"><div class="owl">${OWL(true)}</div><h2>${L('Bé học lớp mấy?','Which grade is your child in?')}</h2><p class="sm mut">${L('Chọn lớp để mở đúng sách, mục lục và bài tập. Có thể đổi lại bất cứ lúc nào ở góc trên.','Pick a grade to open the right books, contents and exercises. You can change it any time from the top.')}</p>
  <div class="gpl">${[1,2,3,4,5].map(n=>`<button data-g="${n}" aria-pressed="${n===cfg.grade}"><b>${n}</b><span>${L('Lớp','Grade')} ${n}</span></button>`).join('')}</div>${cfg.gchose?`<button class="ghost" data-g="x">${L('Đóng','Close')}</button>`:''}</div>`;
  d.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g==='x'){d.remove();return}setGrade(+b.dataset.g)});document.body.appendChild(d);d.querySelector('[data-g]')?.focus?.()}
+if(import.meta.env.MODE==='e2e')window.__ui={showBreak,showLimit,profPick,gate,showDone,showGradePick,acDel};
 const start=d=>{if(d&&d.st)st={...st,...d.st};loadGrade(cfg.grade).then(()=>{route();if(!cfg.gchose)showGradePick();acInit()})};
 hot?.ready?hot.ready(start):start(hot?.data??{});

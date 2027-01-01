@@ -36,11 +36,21 @@ function startRev(early){let E=revDue();if(!E.length&&early)E=Object.entries(sto
 
 /* thi thử có giờ */
 const EK=[['gk1','Giữa học kì I','Mid-term 1',0,.25],['ck1','Cuối học kì I','End of term 1',0,.5],['gk2','Giữa học kì II','Mid-term 2',.5,.75],['ck2','Cuối năm học','End of year',0,1]];
+/* cấu trúc đề theo Thông tư 27/2020 và đề kiểm tra thực tế các trường (xem docs/de-kiem-tra-tieu-hoc.md) */
+const EXSPEC=(g,s)=>{
+ if(s==='toan')return {n:g<=2?10:12,mins:g===1?35:40,off:true,gk:g>=4};
+ if(s==='tv')return {n:10,mins:35,off:true,gk:g>=4,note:L('Phần đọc hiểu và kiến thức Tiếng Việt. Bài thật còn có đọc thành tiếng và bài viết.','Reading comprehension and language part. The real test also has reading aloud and writing.')};
+ if(s==='ta')return {n:20,mins:g<=3?35:40,off:g>=3,gk:false,note:L('Bài thật còn có phần nghe và nói với giáo viên.','The real test also has listening and speaking with the teacher.')};
+ if(['kh','ls','tin','cn'].includes(s))return {n:10,mins:35,off:true,gk:false};
+ return {n:10,mins:30,off:false,gk:false};
+};
+const exKinds=(g,s)=>{const X=EXSPEC(g,s);return EK.filter(e=>X.gk||e[0]==='ck1'||e[0]==='ck2')};
+const exInfo=(g,s)=>{const X=EXSPEC(g,s);return `${L(`${X.n} câu · ${X.mins} phút`,`${X.n} questions · ${X.mins} minutes`)}${X.off?'':' · '+L('môn này không có bài kiểm tra định kì, đây là bài ôn tổng hợp','no official test for this subject, this is a review set')}${X.note?' · '+X.note:''}`};
 const examItems=s=>itemsOf(s).filter(it=>it.kind==='toc'&&it.gens&&!/#(ear|say|trc)-/.test(it.key)&&!/nâng cao|thử thách/i.test(it.group||''));
 function startExam(s,ek){const E=EK.find(x=>x[0]===ek)||EK[1],its=examItems(s);if(!its.length)return false;const a=Math.floor(its.length*E[3]),b=Math.max(a+1,Math.ceil(its.length*E[4]));
  let pool=its.slice(a,b);if(ek==='ck2')pool=pool.concat(its.slice(Math.floor(its.length/2)));
- const gens=[...new Set(pool.flatMap(it=>it.gens))],n=cfg.grade<=2?10:15,qs=genQs(gens,n).filter(q=>q.type!=='trace'&&q.type!=='speak');if(!qs.length)return false;
- st.px={key:'__exam',kind:'exam',s,ek,title:`Thi thử ${SN(s)}: ${E[1]}`,title_en:`Practice test, ${SN(s)}: ${E[2]}`,les:{qs},mins:qs.length*2,end:Date.now()+qs.length*120000};st.subj=s;st.list=false;reset();go('hoc-bai');return true}
+ const X=EXSPEC(cfg.grade,s),gens=[...new Set(pool.flatMap(it=>it.gens))],qs=genQs(gens,X.n).filter(q=>q.type!=='trace'&&q.type!=='speak');if(!qs.length)return false;
+ st.px={key:'__exam',kind:'exam',s,ek,title:`Thi thử ${SN(s)}: ${E[1]}`,title_en:`Practice test, ${SN(s)}: ${E[2]}`,les:{qs},mins:X.mins,end:Date.now()+X.mins*60000};st.subj=s;st.list=false;reset();go('hoc-bai');return true}
 const sc10=(ok,n)=>Math.round(ok/n*20)/2;
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 setInterval(()=>{const it=st.px;if(!it||it.kind!=='exam'||st.sub||st.view!=='learn')return;const left=it.end-Date.now(),el=$('#etime');if(el){el.textContent=mmss(left);el.closest('.etm')?.classList.toggle('low',left<60000)}if(left<=0){buddy('think',L('Hết giờ rồi! Bé Diều nộp bài giúp con nhé.','Time\'s up! Kite is handing in your test.'));submit()}},1000);
@@ -77,10 +87,13 @@ function showDone(o){$('#donev')?.remove();const d=document.createElement('div')
 
 /* hồ sơ nhiều bé */
 function profPick(){if($('#pp'))return;const d=document.createElement('div');d.id='pp';d.className='gp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');const P=curProf();
- d.innerHTML=`<div class="gpb ppb"><h2>${L('Ai đang học?','Who is learning?')}</h2><div class="ppl">${PROF.list.map(p=>`<div class="ppi${p.id===PROF.cur?' on':''}"><button class="ppk" data-pf="${p.id}">${OWL(0,p.kc||0)}<b>${esc(p.name||L('Bé','Child'))}</b><small>${L('Lớp','Grade')} ${p.g||'?'}</small></button>${p.id!==PROF.cur?`<button class="ghost sm" data-pdel="${p.id}" aria-label="${L('Xoá hồ sơ','Delete profile')} ${esc(p.name||'')}">${L('Xoá','Delete')}</button>`:''}</div>`).join('')}</div>
- <label class="fl">${L('Tên của bé đang học','This child\'s name')}<input id="pnm" maxlength="24" value="${esc(P.name||'')}" placeholder="${L('Ví dụ: Bin','e.g. Ben')}"></label>
- <details class="ppadd"><summary>${L('+ Thêm bé (dành cho phụ huynh)','+ Add a child (for grown-ups)')}</summary><div class="row"><label class="fl">${L('Tên','Name')}<input id="pnn" maxlength="24"></label><label class="fl">${L('Lớp','Grade')}<select id="png">${[1,2,3,4,5].map(x=>`<option${x===cfg.grade?' selected':''}>${x}</option>`).join('')}</select></label></div><button class="help" id="padd">${L('Tạo hồ sơ','Create profile')}</button></details>
- <div class="row" style="justify-content:flex-end"><button class="ghost" data-px="1">${L('Xong','Done')}</button></div><p class="sm mut">${L('Mỗi bé có sao, tiến độ và hộp ôn câu sai riêng.','Each child has their own stars, progress and review box.')}</p></div>`;
+ d.innerHTML=`<div class="gpb ppb"><h2>${L('Ai đang học?','Who is learning?')}</h2>
+ <div class="ppl">${PROF.list.map(p=>`<div class="ppi${p.id===PROF.cur?' on':''}"><button class="ppk" data-pf="${p.id}" aria-pressed="${p.id===PROF.cur}">${OWL(0,p.kc||0)}<b>${esc(p.name||L('Bé','Child'))}</b><small>${L('Lớp','Grade')} ${p.g||'?'}</small>${p.id===PROF.cur?`<span class="ppon">${L('Đang học','Active')}</span>`:''}</button>${p.id!==PROF.cur?`<button class="ppdel" data-pdel="${p.id}" aria-label="${L('Xoá hồ sơ','Delete profile')} ${esc(p.name||'')}" title="${L('Xoá hồ sơ','Delete profile')}">✕</button>`:''}</div>`).join('')}</div>
+ <label class="fl ppname">${L('Tên của bé đang học','Name of the active child')}<input id="pnm" maxlength="24" value="${esc(P.name||'')}" placeholder="${L('Ví dụ: Bin','e.g. Ben')}"></label>
+ <details class="ppadd"><summary><span class="ppplus" aria-hidden="true">＋</span>${L('Thêm bé','Add a child')} <small>${L('(dành cho phụ huynh)','(for grown-ups)')}</small></summary>
+  <div class="ppform"><label class="fl">${L('Tên','Name')}<input id="pnn" maxlength="24" placeholder="${L('Tên hoặc biệt danh','Name or nickname')}"></label><label class="fl">${L('Lớp','Grade')}<select id="png">${[1,2,3,4,5].map(x=>`<option value="${x}"${x===cfg.grade?' selected':''}>${L('Lớp','Grade')} ${x}</option>`).join('')}</select></label></div>
+  <button class="big ppcreate" id="padd">${L('Tạo hồ sơ','Create profile')}</button></details>
+ <div class="ppfoot"><p class="sm mut">${L('Mỗi bé có sao, tiến độ và hộp ôn câu sai riêng.','Each child has their own stars, progress and review box.')}</p><button class="ghost" data-px="1">${L('Xong','Done')}</button></div></div>`;
  document.body.appendChild(d);
  d.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
   if(ds.px){d.remove();chrome();if(st.view==='today')renderToday()}

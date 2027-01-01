@@ -16,6 +16,8 @@ export async function bootApp(hash = '#hoc-bai'): Promise<AppHandle> {
   const data = [3, 1, 2, 4, 5].map(g => fs.readFileSync(path.join(ROOT, `public/content/data${g}.js`), 'utf8')).join('\n;\n');
   const app = '"use strict";\n' + legacySource()
     .replace(/import\.meta\.env\.BASE_URL/g, "''")
+    .replace(/import\.meta\.env\.MODE/g, "'test'")
+    .replace(/import\.meta\.env/g, '({})')
     .replace(/__CONTENT__/g, "'content/'")
     .replace('const hot=window.claude?.hot;', 'window.__t={GEN,stepsOf,right,genQs,itemsOf,cfg,subjOf,loadGrade,qH,spk,render,picHTML,store,st:()=>st};const hot=window.claude?.hot;');
   const html = `<!DOCTYPE html><html><head></head><body>${markup}<script>${data}</script><script>${app}</script></body></html>`;
