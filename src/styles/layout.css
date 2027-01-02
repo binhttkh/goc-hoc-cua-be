@@ -17,7 +17,7 @@ nav a[aria-current]{background:var(--bg)}
  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 }
 /* ===== tính năng mới ===== */
-html[data-fs=l] #app,html[data-fs=l] .done,html[data-fs=l] .sheet{zoom:1.12}html[data-fs=xl] #app,html[data-fs=xl] .done,html[data-fs=xl] .sheet{zoom:1.25}
+html[data-fs=l] #app,html[data-fs=l] .doneov,html[data-fs=l] .sheet{zoom:1.12}html[data-fs=xl] #app,html[data-fs=xl] .doneov,html[data-fs=xl] .sheet{zoom:1.25}
 html[data-ff=easy] body,html[data-ff=easy] button,html[data-ff=easy] input{font-family:Verdana,Tahoma,"Segoe UI",sans-serif;letter-spacing:.02em}html[data-ff=easy] .q p,html[data-ff=easy] .passage p{line-height:1.75}
 .pchip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;border:0;background:rgba(255,255,255,.7);font-weight:800;color:var(--ink);cursor:pointer;min-height:40px}.pchip svg{width:30px;height:30px}.pchip span{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card2{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 20px;margin-top:16px}.card2 h2{margin:0 0 10px;font:800 22px/1.2 "Baloo 2",sans-serif}
@@ -56,7 +56,7 @@ html[data-ff=easy] body,html[data-ff=easy] button,html[data-ff=easy] input{font-
 #buddy[data-m=joy] .bk{animation:jump .5s 2}#buddy[data-m=oops] .bk{animation:tilt .6s 2}#buddy[data-m=think] .bk{animation:think 1.2s 2}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes jump{50%{transform:translateY(-22px) scale(1.08)}}@keyframes tilt{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}@keyframes think{50%{transform:rotate(-10deg) translateX(-4px)}}
 /* màn hoàn thành */
-.done{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(20,18,40,.55);padding:16px;animation:fade .2s both}@keyframes fade{from{opacity:0}}
+.doneov{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(20,18,40,.55);padding:16px;animation:fade .2s both}@keyframes fade{from{opacity:0}}
 .dbox{width:min(440px,100%);max-height:94vh;overflow:auto;background:var(--card);border-radius:28px;text-align:center;padding:0 22px 22px;animation:rise .4s both}
 .dsky{position:relative;height:150px;margin:0 -22px 6px;background:linear-gradient(#7cc8ff,#dff3ff);overflow:hidden;border-radius:28px 28px 0 0}.dsky i{position:absolute;height:20px;border-radius:20px;background:#fff;opacity:.9}.dsky .c1{width:70px;left:12%;top:30%}.dsky .c2{width:90px;right:10%;top:58%}
 .dkite{position:absolute;left:50%;width:90px;margin-left:-45px;animation:fly 1.6s cubic-bezier(.2,.8,.2,1) both,sway 3s 1.6s ease-in-out infinite}.dkite svg{width:100%;height:auto}@keyframes fly{from{top:120%;transform:rotate(-20deg)}to{top:12%}}

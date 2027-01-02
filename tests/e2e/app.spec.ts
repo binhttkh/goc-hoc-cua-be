@@ -19,6 +19,10 @@ test('mở app: chọn lớp, màn Hôm nay, làm bài từng câu một, màn h
   await page.locator('#submit').first().click();
   if (await page.locator('#submit[data-sure]').count()) await page.locator('#submit').first().click();
   await expect(page.locator('#donev')).toBeVisible();
+  // dòng bài đã xong trong Mục lục không được phình ra phủ màn hình (trước đây trùng lớp CSS với hộp kết quả)
+  await page.locator('#dsee').click();
+  const fin = page.locator('.toc .it.done').first();
+  if (await fin.count() && await fin.isVisible()) expect((await fin.boundingBox())!.height).toBeLessThan(120);
   expect(errors).toEqual([]);
 });
 

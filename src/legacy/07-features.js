@@ -74,7 +74,7 @@ function buddy(m,txt){let b=$('#buddy');if(!b){b=document.createElement('div');b
 
 /* màn hoàn thành bài */
 function nextItem(){const it=curItem();if(!it||st.px)return null;const its=itemsOf(st.subj),k=its.findIndex(x=>x.key===it.key);return k>=0?its[k+1]||null:null}
-function showDone(o){$('#donev')?.remove();const d=document.createElement('div');d.className='done';d.id='donev';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+function showDone(o){$('#donev')?.remove();const d=document.createElement('div');d.className='doneov';d.id='donev';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  const nx=nextItem(),p=o.ok/o.n,M=store.day,md=M?M.tasks.filter(taskDone).length:0;
  const msg=o.kind==='exam'?(o.score>=9?L('Xuất sắc!','Outstanding!'):o.score>=7?L('Làm tốt lắm!','Well done!'):o.score>=5?L('Con đã cố gắng!','Good effort!'):L('Mình ôn thêm rồi thi lại nhé!','Let\'s review and try again!')):p===1?L('Giỏi quá! Đúng hết rồi!','Amazing! All correct!'):p>=.6?L('Làm tốt lắm!','Great work!'):L('Cố lên! Mình xem lại nhé.','Keep going! Let\'s review.');
  d.innerHTML=`<div class="dbox"><div class="dsky"><i class="c1"></i><i class="c2"></i><div class="dkite">${OWL(p>=.6)}</div></div>
