@@ -97,10 +97,10 @@ function profPick(){if($('#pp'))return;const d=document.createElement('div');d.i
  document.body.appendChild(d);
  d.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
   if(ds.px){d.remove();chrome();if(st.view==='today')renderToday()}
-  else if(ds.pf&&ds.pf!==PROF.cur){save();PROF.cur=ds.pf;saveProf();location.reload()}
+  else if(ds.pf&&ds.pf!==PROF.cur){save();const go=()=>{PROF.cur=ds.pf;saveProf();location.reload()};clearTimeout(acT);/* đồng bộ hồ sơ hiện tại trước khi đổi bé */Promise.race([acEmail?acSync(true):0,new Promise(r=>setTimeout(r,3000))]).finally(go)}
   else if(ds.pdel){const p=PROF.list.find(x=>x.id===ds.pdel);if(!p)return;gate(()=>{const c=document.createElement('div');c.className='gp';c.innerHTML=`<div class="gpb"><h2>${L('Xoá hồ sơ?','Delete profile?')}</h2><p>${esc(L(`Xoá hồ sơ "${p.name||'Bé'}" cùng toàn bộ sao và tiến độ. Không khôi phục được (trừ khi đã xuất dữ liệu). Nếu đang đăng nhập, hồ sơ trên tài khoản cũng bị xoá.`,`Delete "${p.name||'Child'}" and all their stars and progress. This can't be undone unless you exported the data.`))}</p><div class="row" style="justify-content:center"><button class="big" data-cf="y" style="--c:var(--coral)">${L('Xoá hẳn','Delete')}</button><button class="ghost" data-cf="n">${L('Huỷ','Cancel')}</button></div></div>`;
    c.addEventListener('click',ev=>{const b=ev.target.closest('[data-cf]');if(!b)return;if(b.dataset.cf==='y'){try{localStorage.removeItem(pkey(p.id))}catch(er){}if(p.cid&&acEmail&&CL())CL().deleteChild(p.cid).catch(()=>{});PROF.list=PROF.list.filter(x=>x.id!==p.id);saveProf();d.remove();profPick()}c.remove()});document.body.appendChild(c)})}
-  else if(t.id==='padd'){const nm=$('#pnn').value.trim().slice(0,24),g=+$('#png').value||1;gate(()=>{const id='p'+Date.now().toString(36),kc=PROF.list.length%KC.length;try{localStorage.setItem(pkey(id),JSON.stringify({les:{},custom:[],cfg:{grade:g,gchose:1,kc,lang:cfg.lang},toc:{},gen:{}}))}catch(er){}PROF.list.push({id,name:nm,kc,g});save();PROF.cur=id;saveProf();location.reload()})}});
+  else if(t.id==='padd'){const nm=$('#pnn').value.trim().slice(0,24),g=+$('#png').value||1;gate(()=>{const id='p'+Date.now().toString(36),kc=PROF.list.length%KC.length;try{localStorage.setItem(pkey(id),JSON.stringify({les:{},custom:[],cfg:{grade:g,gchose:1,gat:Date.now(),kc,lang:cfg.lang},toc:{},gen:{}}))}catch(er){}PROF.list.push({id,name:nm,kc,g});save();PROF.cur=id;saveProf();location.reload()})}});
  d.addEventListener('input',e=>{if(e.target.id==='pnm'){P.name=e.target.value.slice(0,24);saveProf();chrome();schedSync()}})}
 
 /* khóa phụ huynh */
@@ -234,7 +234,9 @@ async function acSync(quiet){const C=CL();if(!C||!acEmail||acBusy)return;acBusy=
   else await C.saveChild({id:P.cid,nickname:P.name||'',grade:cfg.grade,kite:cfg.kc||0});
   const r=await C.getState(P.cid);let changed=false;
   if(r&&r.data){const p=bkParse(JSON.stringify(r.data)),was=Object.keys(store.les).length;bkMerge(p.data);changed=true;
-   if(!was&&p.data.cfg&&+p.data.cfg.grade&&+p.data.cfg.grade!==cfg.grade){cfg.grade=+p.data.cfg.grade;cfg.gchose=1;st.sel=null;save();await loadGrade(cfg.grade)}}
+   const cg=p.data.cfg||{},cAt=+cg.gat||0,lAt=+cfg.gat||0;
+   /* chỉ nhận lớp trên tài khoản khi nó được chọn sau lựa chọn trên máy này */
+   if(+cg.grade&&+cg.grade!==cfg.grade&&(cAt||lAt?cAt>lAt:!was)){if(cAt)cfg.gat=cAt;cfg.grade=+p.data.cfg.grade;cfg.gchose=1;st.sel=null;save();await loadGrade(cfg.grade)}}
   await C.putState(P.cid,bkPack());
   let added=0;kids.forEach(k=>{if(PROF.list.some(x=>x.cid===k.id))return;const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
    try{localStorage.setItem(pkey(id),JSON.stringify({les:{},custom:[],cfg:{grade:k.grade||1,gchose:1,kc:k.kite||0,lang:cfg.lang},toc:{},gen:{}}))}catch(e){}PROF.list.push({id,cid:k.id,name:k.nickname||'',kc:k.kite||0,g:k.grade||1});added++});

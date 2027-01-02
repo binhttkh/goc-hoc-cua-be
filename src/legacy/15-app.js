@@ -124,7 +124,7 @@ if(use){use('tts').then(t=>{TTS=t||null;if(TTS&&st.view==='settings')renderSetti
 
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({st}));
-function setGrade(g){cfg.grade=g;cfg.gchose=1;if(!yearsOf(cfg.grade).includes(cfg.year))cfg.year=UNI;st.sel=null;st.list=false;reset();save();$('#gp')?.remove();loadGrade(g).then(render)}
+function setGrade(g){cfg.grade=g;cfg.gchose=1;cfg.gat=Date.now();{const P=curProf();P.g=g;saveProf()}setTimeout(()=>typeof schedSync==='function'&&schedSync(),0);if(!yearsOf(cfg.grade).includes(cfg.year))cfg.year=UNI;st.sel=null;st.list=false;reset();save();$('#gp')?.remove();loadGrade(g).then(render)}
 function showGradePick(){if($('#gp'))return;const d=document.createElement('div');d.id='gp';d.className='gp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.innerHTML=`<div class="gpb"><div class="owl">${OWL(true)}</div><h2>${L('Bé học lớp mấy?','Which grade is your child in?')}</h2><p class="sm mut">${L('Chọn lớp để mở đúng sách, mục lục và bài tập. Có thể đổi lại bất cứ lúc nào ở góc trên.','Pick a grade to open the right books, contents and exercises. You can change it any time from the top.')}</p>
  <div class="gpl">${[1,2,3,4,5].map(n=>`<button data-g="${n}" aria-pressed="${n===cfg.grade}"><b>${n}</b><span>${L('Lớp','Grade')} ${n}</span></button>`).join('')}</div>${cfg.gchose?`<button class="ghost" data-g="x">${L('Đóng','Close')}</button>`:''}</div>`;
